@@ -42,7 +42,13 @@ function ImageContent({
   return (
     <>
       {showImage ? (
-        <img src={src} alt={alt} onError={(): void => setFailed(true)} />
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          onError={(): void => setFailed(true)}
+        />
       ) : (
         <span
           className="image-placeholder"

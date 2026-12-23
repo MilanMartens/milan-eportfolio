@@ -120,14 +120,6 @@ export function ForestBirds({
               begin={`-${route.phase}s`}
               repeatCount="indefinite"
             />
-            {/* Keep a measurable flight box when the offscreen artwork is suspended. */}
-            <rect
-              x={-route.width / 2}
-              y={-route.width / 2}
-              width={route.width}
-              height={route.width}
-              fill="none"
-            />
             <g transform={`scale(${route.facing} 1)`}>
               <g className="forest-flight-art">
                 <animateTransform

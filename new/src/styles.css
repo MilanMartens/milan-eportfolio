@@ -307,16 +307,25 @@ h2 em {
   background-color: #142a33;
 }
 [data-animal-encounters] {
-  min-height: 687svh;
+  /* The run of the trail stays fixed as the mobile toolbar moves. */
+  min-height: calc(587svh + 100dvh);
+}
+.forest-scene {
+  display: grid;
 }
 .forest-stage,
 .journey-chapters {
   grid-area: 1 / 1;
   min-width: 0;
 }
-.forest-stage {
+[data-animal-encounters] .forest-scene {
+  /* The scene and its balloons share the same sticky scroll surface. */
   position: sticky;
   top: 0;
+  align-self: start;
+}
+.forest-stage {
+  position: relative;
   align-self: start;
   height: 100svh;
   overflow: clip;
@@ -328,8 +337,6 @@ h2 em {
   padding-bottom: 12svh;
 }
 [data-animal-encounters] .journey-chapters {
-  position: sticky;
-  top: 0;
   align-self: start;
   height: 100svh;
   padding: 0;
@@ -437,52 +444,36 @@ h2 em {
 }
 [data-animal-encounters] .journey-bubble::before,
 [data-animal-encounters] .journey-bubble::after {
-  left: var(--bubble-tail);
+  left: 0;
   right: auto;
   bottom: auto;
-  top: calc(100% + var(--bubble-tail-length, 16px) * 0.15);
-  translate: -50% 0;
+  top: 100%;
+  --bubble-tail-gap: calc(var(--bubble-tail-length, 16px) * 0.15);
+  translate: calc(var(--bubble-tail, 0px) - 50%) var(--bubble-tail-gap);
 }
 [data-animal-encounters] .journey-bubble::after {
-  top: calc(100% + var(--bubble-tail-length, 16px) * 0.72);
-}
-[data-animal-encounters] .journey-bubble[data-bubble-side='below']::before {
-  top: auto;
-  bottom: calc(100% + var(--bubble-tail-length, 16px) * 0.15);
-}
-[data-animal-encounters] .journey-bubble[data-bubble-side='below']::after {
-  top: auto;
-  bottom: calc(100% + var(--bubble-tail-length, 16px) * 0.72);
-}
-[data-bubble-side='left'],
-[data-bubble-side='right'] {
-  --bubble-tail-gap: calc(var(--bubble-tail-length, 16px) * 0.15);
-}
-[data-bubble-side='left']::after,
-[data-bubble-side='right']::after {
   --bubble-tail-gap: calc(var(--bubble-tail-length, 16px) * 0.72);
 }
-[data-animal-encounters]
-  .journey-bubble:is(
-    [data-bubble-side='left'],
-    [data-bubble-side='right']
-  )::before,
-[data-animal-encounters]
-  .journey-bubble:is(
-    [data-bubble-side='left'],
-    [data-bubble-side='right']
-  )::after {
-  top: var(--bubble-tail);
-  translate: 0 -50%;
+[data-animal-encounters] .journey-bubble[data-bubble-side='below']::before,
+[data-animal-encounters] .journey-bubble[data-bubble-side='below']::after {
+  top: auto;
+  bottom: 100%;
+  translate: calc(var(--bubble-tail, 0px) - 50%)
+    calc(-1 * var(--bubble-tail-gap));
 }
 [data-animal-encounters] .journey-bubble[data-bubble-side='left']::before,
 [data-animal-encounters] .journey-bubble[data-bubble-side='left']::after {
-  left: calc(100% + var(--bubble-tail-gap));
+  left: 100%;
+  top: 0;
+  translate: var(--bubble-tail-gap) calc(var(--bubble-tail, 0px) - 50%);
 }
 [data-animal-encounters] .journey-bubble[data-bubble-side='right']::before,
 [data-animal-encounters] .journey-bubble[data-bubble-side='right']::after {
   left: auto;
-  right: calc(100% + var(--bubble-tail-gap));
+  right: 100%;
+  top: 0;
+  translate: calc(-1 * var(--bubble-tail-gap))
+    calc(var(--bubble-tail, 0px) - 50%);
 }
 .hero-copy::before {
   right: 2.6rem;
@@ -518,6 +509,9 @@ h2 em {
   .forest-bench:hover ~ g .forest-bench-rail {
     filter: drop-shadow(0 0 0.35rem #f2cc78a0);
   }
+}
+.forest-animal[data-speaking] > image {
+  filter: drop-shadow(0 0 2px #f2cc78);
 }
 :is(.forest-animal, .forest-bench, .forest-mailbox):focus-visible
   > .forest-focus-ring {
@@ -834,16 +828,19 @@ h2 em {
 [data-theme='night'] .forest-figures {
   filter: brightness(0.85) saturate(0.79) hue-rotate(8deg);
 }
-[data-animal-encounters] .forest-landscape {
+[data-animal-encounters] :is(.forest-landscape, .forest-depth) {
   will-change: transform;
 }
 .forest-birds {
   pointer-events: none;
 }
+/* The pooled marks must not enlarge the walkers' shared SVG mask after fading. */
+.forest-footprint:not([data-active]) {
+  display: none;
+}
 [data-perch-state='landed'] .forest-perch-flight {
   --bird-animation-state: paused;
 }
-.forest-flight-position[data-offstage] .forest-flight-art > :is(image, use),
 [data-perch-source][visibility='hidden'] .forest-flight-art > :is(image, use),
 [data-perch-bird]:not([data-perch-state]) > .forest-perch-flight {
   display: none;
@@ -2535,9 +2532,6 @@ html:has(.project-dialog[open]) {
   .forest-backdrop {
     transition: none !important;
   }
-  .forest-stage {
-    position: relative;
-  }
   .journey-stop {
     min-height: auto;
   }
@@ -2574,5 +2568,64 @@ html:has(.project-dialog[open]) {
 @media (max-height: 360px) {
   [data-animal-encounters] .journey-bubble {
     width: min(17rem, calc(100vw - 1.5rem));
+  }
+}
+
+@media (max-width: 699px),
+  (max-width: 950px) and (max-height: 500px) and (pointer: coarse) and (orientation: landscape) {
+  .journey-bubble::before,
+  .journey-bubble::after {
+    content: none;
+  }
+  [data-animal-encounters] .journey-chapters {
+    --mobile-bubble-inset: max(var(--space-sm), env(safe-area-inset-left));
+  }
+  [data-animal-encounters] .journey-bubble {
+    top: calc(
+      var(--trail-control-top) + var(--control-target) + var(--space-sm)
+    );
+    left: var(--mobile-bubble-inset);
+    width: min(
+      20rem,
+      calc(
+        100% - var(--mobile-bubble-inset) -
+          max(var(--space-sm), env(safe-area-inset-right))
+      )
+    );
+    padding: var(--space-sm) var(--space-md);
+    transition:
+      opacity 0.18s ease,
+      visibility 0s;
+  }
+  [data-animal-encounters] .journey-bubble:not([data-near-animal]) {
+    transition-delay: 0s, 0.18s;
+  }
+  [data-animal-encounters]
+    .journey-chapters:has([data-near-animal])
+    .journey-bubble:not([data-near-animal]) {
+    visibility: hidden;
+    transition: none;
+  }
+  [data-animal-encounters] .journey-bubble > p {
+    overflow-wrap: anywhere;
+  }
+  [data-animal-encounters] .journey-bubble .actions {
+    column-gap: var(--space-sm);
+  }
+  [data-animal-encounters] .journey-bubble .button {
+    padding-inline: var(--space-sm);
+  }
+  [data-animal-encounters] .journey-bubble .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--control-target);
+    min-inline-size: var(--control-target);
+  }
+}
+
+@media (max-width: 699px) and (orientation: landscape),
+  (max-width: 950px) and (max-height: 500px) and (pointer: coarse) and (orientation: landscape) {
+  [data-animal-encounters] .journey-bubble {
+    width: min(17rem, 42%);
   }
 }

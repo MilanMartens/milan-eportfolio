@@ -11,7 +11,8 @@ mijn bijdrage terugvinden en daarna mijn cv of contactgegevens vinden.
 
 ![De echte Home-pagina met wandelaar, boxer, dierhaltes, wegwijzers en de hoofdnavigatie](beelden/home-huidige-build.png)
 
-_Home, vastgelegd in de huidige lokale productiebuild._
+_Home in een eerdere lokale productiebuild van de gekozen richting. Het
+landschap en de dierhaltes zijn ook in de huidige versie terug te vinden._
 
 Ik wandel graag en verken graag nieuwe plekken. Daarom begint mijn portfolio
 op een bospad. Bezoekers volgen al scrollend de wandelaar en zijn boxer. Bij
@@ -25,35 +26,56 @@ papieren veldnotities maken van elk project een halte.
 _Projecten in een eerdere opname; de route en het GitHub-bord zijn ook in de
 huidige code terug te vinden._
 
-## 2. Welke richtingen verkende ik met AI?
+## 2. Tussen welke drie ontwerprichtingen koos ik?
 
-Voor de vaardigheden op **Over mij** kan ik drie verschillende uitwerkingen
-naast elkaar zetten. De OpenCode-sessie _Persoonlijkere tekst voor About Me_
-documenteert de overgang van de bestaande indeling naar het wandelpad en de
-interactieve kaart, inclusief de opdrachten waarmee ik ze bijstuurde.
+Ik vergeleek mijn eerste concept uit de les, mijn bestaande portfolio en de
+boswandeling die ik uiteindelijk heb uitgewerkt. Hieronder staat telkens het
+begin van de pagina, zodat je op dezelfde plek ziet hoe ik me voorstel en waar
+een bezoeker verder kan. Klik op een afbeelding om die groter te bekijken.
 
-| 1. Statisch kolommenoverzicht                                                                             | 2. Vaardigheden langs een pad                                                                                                            | 3. Interactieve boskaart                                                                                                                              |
-| --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [![Drie statische kolommen met vaardigheidslabels](beelden/over-mij-voor.png)](beelden/over-mij-voor.png) | [![Afwisselende kaarten langs een verticale route](beelden/over-mij-tijdlijn.png)](beelden/over-mij-tijdlijn.png)                        | [![Boskaart met zes dieren en één vaardigheidspaneel](beelden/over-mij-kaart.png)](beelden/over-mij-kaart.png)                                        |
-| Alles is in één oogopslag beschikbaar, maar het overzicht heeft weinig te maken met de wandeling.         | De dieren en voetafdrukken geven elke groep een plek. Alle vaardigheden blijven zichtbaar, maar het geheel vraagt meer verticale ruimte. | De kaart hergebruikt de dieren van Home en toont één groep tegelijk. De eerste groep staat al open; voor de overige groepen moet je een halte kiezen. |
+| 1. Eerste lesconcept                                                                                                                      | 2. Oorspronkelijk portfolio                                                                                                                            | 3. Huidig portfolio                                                                                                                   |
+| ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| [![Startscherm van het lesconcept met grote typografie en turquoise accent](beelden/richting-les.png)](beelden/richting-les-volledig.jpg) | [![Oorspronkelijk startscherm met mijn naam, de kookaburra en twee knoppen](beelden/richting-oorspronkelijk.png)](beelden/richting-oorspronkelijk.png) | [![Huidige startpagina met bospad, dieren, wegwijzers en mijn introductie](beelden/richting-huidig.png)](beelden/richting-huidig.png) |
+| _Mijn eerste promptontwerp uit de les. De link opent de volledige opname._                                                                | _Mijn bestaande site: mijn naam en totem centraal, met directe knoppen naar Over mij en Projecten._                                                    | _Mijn gekozen richting: een introductie op het bospad, met de gewone navigatie bovenaan._                                             |
 
-Ik koos de kaart omdat het pad en de dieren nu ook bepalen hoe je de
-vaardigheden verkent. De prijs van die compactere indeling is een extra klik.
-De gewone categorienamen en de link naar Projecten helpen om de kaart ook
-doelgericht te gebruiken.
+**Het eerste ontwerp uit de les.** Ik vond dit visueel mooi en verzorgd. De
+grote titel ‘Computer science, applied.’ trekt meteen de aandacht, en de
+turquoise en gele vlakken geven About, Projects en Skills elk een duidelijke
+plek. Ik zag er een bruikbare indeling in. Toch voelde het niet echt als mij.
+In de volledige opname staan nog voorbeeldteksten zoals ‘[Project name]’ en
+‘[your.name]@example.com’. Ik miste iets persoonlijks dat die indeling
+herkenbaar van mij maakte.
 
-Voor de **site als geheel** toont de geschiedenis een eerste briefing die rugby
-en Guild Wars 2 combineerde, een uitgewerkte optionele rondleiding met een
-commander, en de scrollgestuurde wandeling met dierhaltes. Ik heb zelf gevraagd
-de aparte gids en rondleiding te verwijderen. De wandeling bleef als onderdeel
-van Home bestaan en overgangen naar de andere pagina’s bleven vindbaar via de
-navigatie. Een screenshot van de commander en een vergelijkbaar totaalbeeld
-van de eerste richting ontbreken. De drie beelden hierboven bewijzen
-varianten van één sectie. Als de opdracht drie afzonderlijke concepten voor de
-hele site bedoelt, moet ik bevestigen of de gevonden geschiedenis volstaat of
-aanvullende vergelijkbare beelden maken. Een eerlijke aanvullende verkenning
-zou dezelfde echte projecten en contacttaak uitwerken als een direct
-projectoverzicht, een redactioneel reisdagboek en een interactieve bosroute.
+**Mijn oorspronkelijke portfolio.** Op mijn bestaande site stond ik zelf al
+centraal. Mijn naam, mijn kookaburra en mijn totemnaam geven meteen een beeld
+van wie ik ben. Via ‘Over mij’ en ‘Bekijk projecten’ konden bezoekers ook
+direct verder. Dat wilde ik bewaren. Wat ik wilde opfrissen, was de manier
+waarop alles samenkwam: mijn totem stond duidelijk op het startscherm, maar ik
+wilde dat mijn interesses ook bepaalden hoe je de site verkent.
+
+**Mijn huidige portfolio.** Ik wandel graag en probeer graag nieuwe routes uit.
+Daarom wordt scrollen op Home een wandeling met dierhaltes en korte teksten
+waarin ik zelf vertel. Mijn kookaburra komt terug in het landschap en mijn
+interesses krijgen een plek in het reisdagboek op Over mij. Tegelijk kan een
+recruiter via de gewone navigatie meteen naar Projecten of Contact. Op
+Projecten geven houten wegwijzers en veldnotities elk werk een eigen halte.
+Bij Feest op Tafel zie je bijvoorbeeld meteen waaraan ik werkte, welke
+technologie ik gebruikte en waar je het dossier opent. Zo vertelt de vorm
+iets over mij en blijft mijn werk gemakkelijk te vinden. Daarom koos ik deze
+richting.
+
+![De eerste twee projecthaltes met houten wegwijzers, screenshots en veldnotities](beelden/richting-huidig-projectroute.png)
+
+_Uitsnede van Projecten uit mijn documentatiemap: Feest op Tafel en RugbyPulse
+tonen hoe het bospad doorloopt in mijn werkoverzicht._
+
+Het lesontwerp was een eerste AI-concept, mijn oorspronkelijke portfolio
+bestond al en de huidige versie is de richting die ik verder heb uitgewerkt.
+Voor die laatste richting vroeg ik in _Gids en rondleiding verwijderen_ om
+de aparte gids weg te halen. De wandeling bleef op Home en de andere
+pagina’s bleven direct bereikbaar. De drie beelden vergelijken dus
+portfolioversies op siteniveau; ze tonen geen drie volledig uitgewerkte
+AI-ontwerpen.
 
 ## 3. Welke keuzes maakte ik zelf?
 
@@ -62,6 +84,12 @@ ik om een interactief paneel én een volledig overzicht eronder. Daarna zag ik
 dat dezelfde informatie dubbel stond en dat de grote kaartjes los op de kaart
 leken te liggen. Ik vroeg het overzicht weg te halen en de categorieën als
 kleine wegwijzers in het landschap te verwerken.
+
+In _Persoonlijkere tekst voor About Me_ zijn ook het
+[statische kolommenoverzicht](beelden/over-mij-voor.png) en de
+[vaardigheden langs een verticaal pad](beelden/over-mij-tijdlijn.png) terug
+te vinden. Die horen bij de uitwerking van deze sectie. Met de kaart toon ik
+één groep tegelijk; voor andere groepen is daardoor een extra klik nodig.
 
 | Voor: kaart én overzicht                                                                                                                                       | Na: kaart met één paneel                                                                                                |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
@@ -96,6 +124,41 @@ gecontroleerd; een fysiek touchpad was daar niet beschikbaar. De Home-opname
 hierboven toont de scène. Voor het bewegingsprobleem zelf is geen opname
 gevonden.
 
+**Op een touchpad en telefoon zag ik nog haperingen.** Met de muis liep de
+wandeling voor mij al goed. Bij fijnere scrollbewegingen zag ik onderdelen
+soms even blijven hangen. In een nagebootste mobiele viewport was één sprong
+reproduceerbaar: als de browserbalk inschoof, veranderde de beschikbare
+scrolafstand en versprongen de wandelaar en de camera bij dezelfde
+scrollpositie. Die afstand blijft nu stabiel. Het landschap en de
+tekstballonnen delen dezelfde vastgezette scène. Tijdens de uitloop volgt
+de wandeling in elk actief frame de scrollpositie van de browser. De vogels
+worden aan de schermrand niet meer door een aparte callback aan- en uitgezet.
+In Edge bleven wandelaar, boxer en camera bij gesimuleerde swipes en fijne
+scrollstappen gelijk lopen. Of het probleem op mijn fysieke toestellen
+volledig weg is, moet ik nog controleren.
+
+**Home laadde te veel voordat ik iets opende.** De projectcovers werden al
+opgehaald terwijl de projectselectie gesloten was. Samen waren ze ruim
+1,5 MB. Ze laden nu pas wanneer ik de selectie open. Ook het favicon is
+kleiner en de dag- en nachtillustraties worden als aparte SVG-bestanden
+geladen, vanuit dezelfde tekening als vroeger. De plaatsing van de
+tekstballonnen doet minder dubbel meet- en rekenwerk. In de herhaalde
+Lighthouse-laadmetingen werd geen specifieke geforceerde herindeling
+gemeld; tijdens het scrollen was er geen eenduidige winst in layoutwerk.
+
+| Mobiele Lighthouse-meting op Home | Voor de optimalisatie | Na de optimalisatie |
+| --------------------------------- | --------------------: | ------------------: |
+| Performancescore                  |                    87 |                  99 |
+| Largest Contentful Paint          |                3,08 s |              1,58 s |
+| Total Blocking Time               |                329 ms |              119 ms |
+| Overgedragen gegevens             |               2,19 MB |              294 kB |
+| Werk op de hoofdthread            |                3,47 s |              2,54 s |
+
+_Twee lokale productiebuilds, gemeten met Lighthouse 13.9.1 en dezelfde
+mobiele simulatie. De eerdere meting op de live site gaf 77, 6,07 s LCP en
+120 ms TBT. Die is door de andere hostingomstandigheden geen rechtstreekse
+voor-en-navergelijking._
+
 **Een vroeg projectdossier had geen bruikbaar projectbeeld.** Het dossier van
 Feest op Tafel toonde eerst een neutrale melding. Ik had gevraagd om één grote
 foto met miniaturen voor extra beelden, zoals in een productgalerij. Nu kan ik
@@ -125,8 +188,9 @@ technische controles, geen gebruikerstest.
 | Interactie en toestanden (15 pt, samen met bruikbaarheid) | In Edge: themawissel met behoud na herladen, dossier openen/sluiten met focusherstel, galerij met pijltjestoets en vergrootstand, en selectie op de vaardighedenkaart. Met gewone beweging: zes dierhaltes, Home-dossier, bankje, kompas en wielscroll op 320 en 1440 px, plus gesimuleerde touch op 320 px. De stilstaande versie is apart geopend. GitHub gaf live HTTP 200 voor beide bronnen en toonde resultaten; leeg, gedeeltelijke uitval en volledige fout zijn gecontroleerd met gesimuleerde responsen.                                                                                                                                                          | Test de wandeling op een fysiek touchpad en een echte telefoon. Herhaal de belangrijkste taken op de gepubliceerde versie.                                                                                     |
 | Responsive en toegankelijkheid                            | In Edge op 320, 768 en 1440 CSS-pixels waren de vier routes in beide thema’s bruikbaar zonder documentbrede horizontale overflow. Navigatie, dossierknoppen en andere zichtbare HTML-links en -knoppen op de hoofdpagina’s maten minstens 44 × 44 CSS-pixels; de SVG-haltes kregen aanvullende niet-meeschalende klikzones. Chromium draaide ook op **echte browserzoom van 200%**: vier routes, beide thema’s. Automatische contrastcontrole en pixelsteekproeven op achtergronden gaven na de verbeteringen geen resterende teksttreffers onder 4,5:1 binnen de gemeten paginaweergaven. De zes actieve Home-ballonnen maten minimaal 7,25:1 overdag en 5,76:1 ’s nachts. | De contraststeekproeven zijn geen volledige audit van alle SVG-tekst, focusranden en overgangsframes. Controleer die op de uiteindelijke publicatie en bij echte bediening.                                    |
 | Rendering                                                 | **Opgelost voor kerninhoud.** De vier bestanden in `dist` bevatten HTML in `#root` met onder meer paginatitels, Home-tekst, vaardigheden, zeven vaste projecten en contactlinks. Bekeken in de productie-HTML en met JavaScript uit. Met JavaScript neemt React dezelfde inhoud over; bovenstaande interacties zijn in de productiebuild uitgevoerd.                                                                                                                                                                                                                                                                                                                        | Aanvullende GitHub-resultaten en interactieve onderdelen blijven afhankelijk van JavaScript. Publiceer de volledige `dist`-map.                                                                                |
-| Keuzes en proces (10 pt)                                  | De bestaande beelden en gesprekshistorie onderbouwen de keuzes rond de kaart, contact en wandeling. Het extra navigeren op de vaardighedenkaart is nog niet door gebruikers getest.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Bevestig bij de docent of drie varianten van één sectie voldoen als drie ontwerprichtingen. Vul zo nodig bewijs van concepten voor de hele site aan. Voer de gebruikerstest hieronder uit.                     |
-| Indiening                                                 | [MilanMartens/milan-eportfolio](https://github.com/MilanMartens/milan-eportfolio) is de bevestigde doelrepository. Het [oorspronkelijke portfolio](https://milanmartens.github.io/milan-eportfolio/) blijft op de bestaande URL. De nieuwe versie is voorbereid onder `new/`; de beoogde URL `https://milanmartens.github.io/milan-eportfolio/new/` is nog niet gepubliceerd.                                                                                                                                                                                                                                                                                               | Publiceer pas na goedkeuring. Open beide versies incognito en controleer dat de docent de nieuwe versie en de repository kan openen.                                                                           |
+| Keuzes en proces (10 pt)                                  | Ik vergelijk drie portfolioversies aan de hand van hun startscherm: het eerste lesconcept, mijn bestaande site en mijn uitgewerkte boswandeling. De varianten van de vaardighedenkaart documenteren afzonderlijk hoe ik die sectie heb bijgestuurd.                                                                                                                                                                                                                                                                                                                                                                                                                         | Bevestig bij de docent of deze vergelijking volstaat als de opdracht drie afzonderlijk uitgewerkte AI-concepten vereist. Voer de gebruikerstest hieronder uit.                                                 |
+| Indiening                                                 | Het [oorspronkelijke portfolio](https://milanmartens.github.io/milan-eportfolio/) en het [huidige portfolio](https://milanmartens.github.io/milan-eportfolio/new/) zijn gepubliceerd vanuit [MilanMartens/milan-eportfolio](https://github.com/MilanMartens/milan-eportfolio) en waren bereikbaar bij de controle.                                                                                                                                                                                                                                                                                                                                                          | Controleer of de docent de huidige versie en de repository kan openen.                                                                                                                                         |
+| Mobiele performance                                       | De lokale Lighthouse-score steeg van 87 naar 99 met dezelfde instellingen. De zes haltes, de projectselectie, het dossier, het bankje en het kompas werkten in Edge met muiswielinput en gesimuleerde touch- en touchpadbewegingen.                                                                                                                                                                                                                                                                                                                                                                                                                                         | Meet Lighthouse opnieuw op de uiteindelijke URL. Probeer op een fysiek touchpad en een echte telefoon langzaam scrollen, snelle omkeringen en het in- en uitschuiven van de browserbalk.                       |
 
 Aanvullend gecontroleerd: de vier routes en de cv-PDF werken onder een
 lokale submap. De GitHub-laadmelding was zichtbaar terwijl de test de respons

@@ -19,13 +19,13 @@ De productiebestanden staan in `dist`. `npm run build` rendert Home, Over mij, P
 
 ## Publicatie naast het oorspronkelijke portfolio
 
-De doelrepository is [MilanMartens/milan-eportfolio](https://github.com/MilanMartens/milan-eportfolio). Het [oorspronkelijke portfolio](https://milanmartens.github.io/milan-eportfolio/) blijft op de bestaande hoofd-URL. Deze versie staat als zelfstandig project onder `new/` in de repository. De beoogde URL is `https://milanmartens.github.io/milan-eportfolio/new/`; die is pas live na een geslaagde deployment.
+De repository is [MilanMartens/milan-eportfolio](https://github.com/MilanMartens/milan-eportfolio). Het [oorspronkelijke portfolio](https://milanmartens.github.io/milan-eportfolio/) blijft op de bestaande hoofd-URL. Deze versie staat als zelfstandig project onder `new/` in de repository en is gepubliceerd op [milanmartens.github.io/milan-eportfolio/new/](https://milanmartens.github.io/milan-eportfolio/new/).
 
 De Pages-workflow bouwt het originele project in de repositoryroot en deze versie in `new/`. Daarna kopieert hij de volledige inhoud van `new/dist/` naar `dist/new/` en publiceert hij de gecombineerde `dist/` als één artefact. Publiceer `new/dist/` nooit op zichzelf naar de root: dan vervangt Pages het oorspronkelijke portfolio.
 
 Behoud in `new/vite.config.ts` de relatieve Vite-base (`./`). Zo werken de navigatie, gegenereerde scripts en stijlen, projectbeelden en cv-PDF lokaal en onder `/milan-eportfolio/new/`. Controleer na publicatie de oorspronkelijke homepage en de directe links naar `new/`, `new/over/`, `new/projecten/` en `new/contact/`. Een push naar `main` start de Pages-deployment.
 
-De gecombineerde build is lokaal onder `/milan-eportfolio/` gecontroleerd: de oorspronkelijke homepage en cv-link bleven werken, en de vier nieuwe routes, hun lokale bestanden en het nieuwe cv laadden onder `/new/`. Dit bevestigt de buildindeling; een GitHub Pages-deployment is nog niet uitgevoerd.
+De gecombineerde build is lokaal onder `/milan-eportfolio/` en na publicatie op GitHub Pages gecontroleerd. De oorspronkelijke homepage en cv-link bleven werken; de vier nieuwe routes en het nieuwe cv zijn rechtstreeks bereikbaar onder `/new/`.
 
 De themawisselaar in de navigatie geldt voor alle pagina’s. Vite neemt `src/theme-init.js` rechtstreeks op in elke HTML-head. Het script past vóór de eerste weergave de opgeslagen voorkeur toe (of de systeemvoorkeur bij een eerste bezoek). De sleutel `portfolio-trail-light` is behouden, zodat eerder gekozen dag- en nachtstanden blijven werken.
 

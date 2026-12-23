@@ -1,5 +1,3 @@
-import landscape from '../assets/bosroute.svg?raw';
-
 export type TrailLight = 'day' | 'night';
 
 // Each row maps an original SVG colour to its daylight and moonlight colours.
@@ -49,17 +47,11 @@ const colours: Record<string, readonly [string, string]> = {
   '#e1bd79': ['#e1bd79', '#ffce7e'],
 };
 
-function landscapeFor(light: TrailLight): string {
+export function landscapeFor(landscape: string, light: TrailLight): string {
   const index: number = light === 'day' ? 0 : 1;
-  const svg: string = landscape.replace(
+  return landscape.replace(
     /#[0-9a-f]{6}\b/gi,
     (colour: string): string =>
       colours[colour.toLowerCase()]?.[index] ?? colour,
   );
-  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
-
-export const trailBackdrops: Record<TrailLight, string> = {
-  day: landscapeFor('day'),
-  night: landscapeFor('night'),
-};

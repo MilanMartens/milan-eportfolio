@@ -5,7 +5,6 @@ import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 import { createJourneyProgress } from '../../lib/journeyProgress';
 import { ForestBirds, PerchingBirds } from './ForestBirds';
 import { createOverlookBirdMotion } from '../../lib/overlookBirdMotion';
-import { trailBackdrops } from '../../lib/trailLight';
 import { ForestBench, ForestBenchRail, ForestRestBubble } from './ForestBench';
 import { ForestBoxer, ForestWalker } from './ForestCompanions';
 import { boxerLegs, polygonPath, walkerLegs } from './forestLegPoses';
@@ -89,6 +88,9 @@ interface BubblePlacement {
   offset: number;
 }
 const encounterRange = 0.072;
+const mobileEncounterRange = 0.055;
+const horizontalBalloonLayout =
+  '(max-width: 699px) and (orientation: landscape), (max-width: 950px) and (max-height: 500px) and (pointer: coarse) and (orientation: landscape)';
 const footprintSlots = 6;
 const stepsAlongTrail = 80;
 const benchApproach = MotionPathPlugin.cacheRawPathMeasurements(
@@ -245,6 +247,7 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
           trigger.querySelector('.forest-depth');
         const chapters: NodeListOf<HTMLElement> =
           trigger.querySelectorAll('.journey-bubble');
+        const animalFigures = landscape.querySelectorAll('.forest-animal');
         const rawRoute: ReturnType<typeof MotionPathPlugin.getRawPath> =
           MotionPathPlugin.cacheRawPathMeasurements(
             MotionPathPlugin.getRawPath(path),
@@ -279,6 +282,11 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
         let visibleHeight: number = 460;
         let cover: number = 1;
         let narrowViewport: boolean = false;
+        const horizontalBalloonMedia = window.matchMedia(
+          horizontalBalloonLayout,
+        );
+        let mobileBalloons: boolean = false;
+        let sideBalloons: boolean = false;
         const controlsClearance: number = 68;
         const trailSamples = Array.from({ length: 61 }, (_, index) =>
           MotionPathPlugin.getPositionOnPath(rawRoute, index / 60),
@@ -297,6 +305,7 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
           fadeUntil: 0,
           tail: NaN,
           tailGap: NaN,
+          speaking: false,
           transform: '',
         }));
 
@@ -306,16 +315,30 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
           if (!width || !height) return;
           cover = Math.max(width / 500, height / 460);
           narrowViewport = window.innerWidth < 700;
+          sideBalloons = Boolean(
+            context.conditions?.animate && horizontalBalloonMedia.matches,
+          );
+          mobileBalloons = Boolean(
+            context.conditions?.animate && (narrowViewport || sideBalloons),
+          );
           visibleWidth = width / cover;
           visibleHeight = height / cover;
         };
 
         const cameraFrame = (progress: number) => {
           const point: ReturnType<typeof MotionPathPlugin.getPositionOnPath> =
-            MotionPathPlugin.getPositionOnPath(rawRoute, progress);
-          const zoom: number = narrowViewport
-            ? 1.16 + progress * 0.9
-            : 1.08 + progress * 0.82;
+            MotionPathPlugin.getPositionOnPath(rawRoute, progress, true);
+          // Near the overlook the artwork limits the pan. Leave enough room
+          // above the walker for the taller contact balloon on short phones.
+          const portraitZoom =
+            Math.min(visibleHeight * 0.74, 360 / cover) / point.y;
+          const zoom: number = mobileBalloons
+            ? sideBalloons
+              ? 1.08 + progress * 0.5
+              : Math.max(1.08 + progress * 0.62, portraitZoom)
+            : narrowViewport
+              ? 1.16 + progress * 0.9
+              : 1.08 + progress * 0.82;
           const left: number = (500 - visibleWidth) / 2;
           const top: number = (460 - visibleHeight) / 2;
           // On narrow screens, pan ahead gently to frame the owl and its tree.
@@ -329,7 +352,10 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
           const owlX = gsap.utils.interpolate(
             point.x,
             owl.x - 12,
-            owlFocus * owlFocus * (3 - 2 * owlFocus),
+            owlFocus *
+              owlFocus *
+              (3 - 2 * owlFocus) *
+              (mobileBalloons ? 0.65 : 1),
           );
           const overlook = narrowViewport
             ? gsap.utils.clamp(0, 1, (progress - 0.94) / 0.06)
@@ -343,7 +369,8 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
             left + visibleWidth - 500 * zoom,
             left,
             left +
-              visibleWidth * (narrowViewport ? 0.54 : 0.62) -
+              visibleWidth *
+                (sideBalloons ? 0.72 : narrowViewport ? 0.54 : 0.62) -
               focusX * zoom,
           );
           const y: number = gsap.utils.clamp(
@@ -351,7 +378,11 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
             top,
             top +
               visibleHeight *
-                (narrowViewport && visibleHeight * cover > 450 ? 0.8 : 0.73) -
+                (mobileBalloons && !sideBalloons
+                  ? 0.81
+                  : narrowViewport && visibleHeight * cover > 450
+                    ? 0.8
+                    : 0.73) -
               point.y * zoom,
           );
           return {
@@ -498,8 +529,9 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
             }
             return { frame, obstacles };
           });
-          const score = (placement: BubblePlacement): number =>
-            frames.reduce((total, { frame, obstacles }) => {
+          const score = (placement: BubblePlacement, limit: number): number => {
+            let total = 0;
+            for (const { frame, obstacles } of frames) {
               const box = bubblePosition(animal, origin, placement, frame);
               const right = box.x + origin.width;
               const bottom = box.y + origin.height;
@@ -513,19 +545,28 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
                     : sum,
                 0,
               );
-              return (
-                total + Math.abs(placement.offset) / 2 + box.shift + penalty
-              );
-            }, 0);
+              total += Math.abs(placement.offset) / 2 + box.shift + penalty;
+              // Every remaining term is non-negative. This choice cannot win.
+              if (total >= limit) break;
+            }
+            return total;
+          };
           const placements = bubbleSides.flatMap((side) =>
             (side === 'above' || side === 'below'
               ? [0, 40, 80]
               : [0, -50, 50]
             ).map((offset) => ({ side, offset })),
           );
-          return placements
-            .map((placement) => ({ placement, score: score(placement) }))
-            .sort((a, b) => a.score - b.score)[0].placement;
+          let best = placements[0];
+          let bestScore = Infinity;
+          for (const placement of placements) {
+            const candidateScore = score(placement, bestScore);
+            if (candidateScore < bestScore) {
+              best = placement;
+              bestScore = candidateScore;
+            }
+          }
+          return best;
         };
 
         const frameCamera = (progress: number) => {
@@ -540,7 +581,6 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
             const now = performance.now();
             chapters.forEach((chapter, index) => {
               const origin = bubbleLayouts[index];
-              if (!origin) return;
               const animal = animalStops[index];
               const state = chapterVisibility[index];
               // A fading bubble follows its animal offscreen instead of
@@ -549,13 +589,31 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
                 animal === deer
                   ? Math.max(0, progress - animal.distance)
                   : Math.abs(progress - animal.distance);
-              const range = encounterRange + (state.visible ? 0.004 : 0);
+              const range =
+                (mobileBalloons ? mobileEncounterRange : encounterRange) +
+                (state.visible ? 0.004 : 0);
               const visible = separation <= range;
               if (state.visible !== visible) {
                 state.visible = visible;
                 state.fadeUntil = visible ? 0 : now + 460;
                 chapter.toggleAttribute('data-near-animal', visible);
               }
+              const speaking = mobileBalloons && visible;
+              if (state.speaking !== speaking) {
+                state.speaking = speaking;
+                animalFigures[index]?.toggleAttribute(
+                  'data-speaking',
+                  speaking,
+                );
+              }
+              if (mobileBalloons) {
+                if (state.transform) {
+                  state.transform = '';
+                  chapter.style.removeProperty('transform');
+                }
+                return;
+              }
+              if (!origin) return;
               // Keep the 420 ms CSS exit transition anchored to its animal,
               // but stop touching a chapter once it can no longer be seen.
               if (!visible && state.fadeUntil <= now) return;
@@ -636,8 +694,15 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
         };
         const dogFacing = dog.querySelector('[data-boxer-facing]');
         const dogTorso = dog.querySelector('[data-boxer-torso]');
-        const dogLegs =
-          dog.querySelectorAll<SVGPathElement>('[data-boxer-leg]');
+        const dogLegs = Array.from(
+          dog.querySelectorAll<SVGPathElement>('[data-boxer-leg]'),
+          (element) => ({
+            element,
+            pose: boxerLegs[Number(element.dataset.boxerLeg)],
+            outline: '',
+          }),
+        );
+        let dogBend: number | undefined;
         const renderDog = (
           { x, y, heading, scale }: ReturnType<typeof dogOnTrail>,
           facing: number,
@@ -651,20 +716,32 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
             'transform',
             `scale(${facing * (0.25 + 0.75 * Math.abs(heading))} 1)`,
           );
-          dogTorso?.setAttribute('transform', `rotate(${-23 * bend} 4 -10)`);
+          if (bend !== dogBend) {
+            dogBend = bend;
+            dogTorso?.setAttribute('transform', `rotate(${-23 * bend} 4 -10)`);
+          }
           dogLegs.forEach((leg) => {
-            const pose = boxerLegs[Number(leg.dataset.boxerLeg)];
-            leg.setAttribute(
-              'd',
-              legPose(pose, swing, bend, 2.8, footAt?.(pose.phase)),
+            const outline = legPose(
+              leg.pose,
+              swing,
+              bend,
+              2.8,
+              footAt?.(leg.pose.phase),
             );
+            if (outline === leg.outline) return;
+            leg.outline = outline;
+            leg.element.setAttribute('d', outline);
           });
         };
         let travelDirection = 1;
         let travelExtreme: number | undefined;
         let walkerFacing = 1;
         let boxerFacing = 1;
-        const renderTrailFacing = (distance: number, swing = 0): void => {
+        const renderTrailFacing = (
+          distance: number,
+          swing = 0,
+          point = MotionPathPlugin.getPositionOnPath(rawRoute, distance, true),
+        ): void => {
           travelExtreme ??= distance;
           const movement = (distance - travelExtreme) * travelDirection;
           // A reversal must move a small distance along the trail. Accumulate
@@ -677,11 +754,6 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
           } else if (movement > 0) {
             travelExtreme = distance;
           }
-          const point = MotionPathPlugin.getPositionOnPath(
-            rawRoute,
-            distance,
-            true,
-          );
           const companion = dogOnTrail(distance);
           walkerFacing = trailFacing(
             horizontalTangent(point) * travelDirection,
@@ -960,9 +1032,9 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
           );
         };
 
-        measure();
-        frameCamera(0);
         if (!context.conditions?.animate) {
+          measure();
+          frameCamera(0);
           renderTrailFacing(0);
           let stillDistance: number = 0;
           let seatedScroll: number | undefined;
@@ -1063,21 +1135,6 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
             opacity: 1,
           }),
         );
-        const flightArtwork = landscape.querySelectorAll<SVGGElement>(
-          '.forest-flight-position',
-        );
-        const flightObserver =
-          typeof IntersectionObserver === 'undefined'
-            ? undefined
-            : new IntersectionObserver(
-                (entries) => {
-                  entries.forEach(({ target, isIntersecting }) => {
-                    target.toggleAttribute('data-offstage', !isIntersecting);
-                  });
-                },
-                { root: viewport, rootMargin: '32px' },
-              );
-        flightArtwork.forEach((art) => flightObserver?.observe(art));
         const footprints = Array.from(
           landscape.querySelectorAll<SVGEllipseElement>('.forest-footprint'),
           (element) => ({ element, fade: undefined as Animation | undefined }),
@@ -1110,17 +1167,23 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
             'transform',
             `translate(${at.x} ${at.y}) rotate(${direction}) scale(${1 - distance * 0.47}) translate(0 ${side * 2.2})`,
           );
-          mark.fade ??= new Animation(
-            new KeyframeEffect(
-              mark.element,
-              [{ opacity: 0.32 }, { opacity: 0 }],
-              {
-                duration: 1500,
-                easing: 'ease-out',
-              },
-            ),
-            document.timeline,
-          );
+          if (!mark.fade) {
+            mark.fade = new Animation(
+              new KeyframeEffect(
+                mark.element,
+                [{ opacity: 0.32 }, { opacity: 0 }],
+                {
+                  duration: 1500,
+                  easing: 'ease-out',
+                },
+              ),
+              document.timeline,
+            );
+            mark.fade.onfinish = (): void => {
+              mark.element.removeAttribute('data-active');
+            };
+          }
+          mark.element.setAttribute('data-active', '');
           mark.fade.currentTime = 0;
           mark.fade.play();
         };
@@ -1128,12 +1191,16 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
           distance: number,
         ): void => {
           swingLimbs(Math.sin(distance * 12 * Math.PI));
-          renderTrailFacing(distance, Math.sin(distance * 20 * Math.PI));
           if (foreground) {
             foreground.style.transform = `translate3d(0, ${distance * 28}%, 0) scale(${1 + distance * 1.1})`;
           }
           const positionOnTrail: ReturnType<typeof frameCamera> =
             frameCamera(distance);
+          renderTrailFacing(
+            distance,
+            Math.sin(distance * 20 * Math.PI),
+            positionOnTrail,
+          );
           position.setAttribute(
             'transform',
             `translate(${positionOnTrail.x} ${positionOnTrail.y})`,
@@ -1146,9 +1213,6 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
               (flight.end - distance) * 9,
             );
             if (opacity === flight.opacity) return;
-            if (opacity === 0 || flight.opacity === 0) {
-              flight.element.style.display = opacity === 0 ? 'none' : '';
-            }
             flight.element.style.opacity = String(opacity);
             flight.opacity = opacity;
           });
@@ -1160,7 +1224,9 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
         let targetDistance: number = 0;
         let needsRefresh: boolean = true;
         let layoutDirty: boolean = true;
+        let bubblesDirty: boolean = true;
         let scrollDirty: boolean = false;
+        let nativeScrollUntil: number = 0;
         let expectedScroll: number | undefined;
         let keyboardTarget: number | undefined;
         let restIntent = false;
@@ -1224,7 +1290,9 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
             layoutDirty = false;
             refreshLayout();
           }
-          if (scrollDirty) {
+          // Momentum can update the compositor between delivered scroll events.
+          // Sample the browser position on every active frame, without easing it.
+          if (scrollDirty || time < nativeScrollUntil) {
             scrollDirty = false;
             const scrollY: number = window.scrollY;
             updateScrollPosition(scrollY);
@@ -1345,7 +1413,12 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
             needsRefresh = false;
             renderWalk(targetDistance);
           }
-          if (visit || keyboardTarget !== undefined || restIntent)
+          if (
+            visit ||
+            keyboardTarget !== undefined ||
+            restIntent ||
+            time < nativeScrollUntil
+          )
             frame = window.requestAnimationFrame(drawFrame);
         };
 
@@ -1357,6 +1430,9 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
 
         const queueScroll: () => void = (): void => {
           scrollDirty = true;
+          if (expectedScroll === undefined) {
+            nativeScrollUntil = performance.now() + 100;
+          }
           queueFrame();
         };
 
@@ -1364,11 +1440,13 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
           const previousWidth: number = visibleWidth;
           const previousHeight: number = visibleHeight;
           const previousCover: number = cover;
+          const previousMobileBalloons = mobileBalloons;
           measure();
           const cameraChanged: boolean =
             visibleWidth !== previousWidth ||
             visibleHeight !== previousHeight ||
-            cover !== previousCover;
+            cover !== previousCover ||
+            mobileBalloons !== previousMobileBalloons;
           if (!visit && keyboardTarget === undefined && !restIntent)
             expectedScroll = undefined;
           const scrollY: number = window.scrollY;
@@ -1376,26 +1454,28 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
           stageStart = bounds.top + scrollY;
           const journeyEnd = bounds.bottom + scrollY;
           scrollRange = Math.max(1, journeyEnd - window.innerHeight);
-          const sizes = Array.from(chapters, (chapter) => ({
-            width: chapter.offsetWidth,
-            height: chapter.offsetHeight,
-          }));
-          bubbleLayouts = sizes.map((size, index) => {
-            const previous = bubbleLayouts[index];
-            if (
-              !cameraChanged &&
-              previous?.width === size.width &&
-              previous.height === size.height
-            ) {
-              return previous;
-            }
-            const placement = chooseBubbleSide(animalStops[index], size);
-            chapters[index].dataset.bubbleSide = placement.side;
-            return {
-              ...size,
-              placement,
-            };
-          });
+          if (!mobileBalloons && (cameraChanged || bubblesDirty)) {
+            bubblesDirty = false;
+            // The runway alone can resize when mobile browser controls move.
+            // Only read and score the balloons if their geometry can change.
+            const sizes = Array.from(chapters, (chapter) => ({
+              width: chapter.offsetWidth,
+              height: chapter.offsetHeight,
+            }));
+            bubbleLayouts = sizes.map((size, index) => {
+              const previous = bubbleLayouts[index];
+              if (
+                !cameraChanged &&
+                previous?.width === size.width &&
+                previous.height === size.height
+              ) {
+                return previous;
+              }
+              const placement = chooseBubbleSide(animalStops[index], size);
+              chapters[index].dataset.bubbleSide = placement.side;
+              return { ...size, placement };
+            });
+          }
           needsRefresh = true;
           scrollDirty = true;
         };
@@ -1496,11 +1576,17 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
         const layoutObserver: ResizeObserver | undefined =
           typeof ResizeObserver === 'undefined'
             ? undefined
-            : new ResizeObserver(queueLayout);
+            : new ResizeObserver((entries): void => {
+                bubblesDirty ||= entries.some(
+                  ({ target }) => target !== trigger,
+                );
+                queueLayout();
+              });
         layoutObserver?.observe(trigger);
         layoutObserver?.observe(viewport);
         chapters.forEach((chapter) => layoutObserver?.observe(chapter));
         window.addEventListener('resize', queueLayout);
+        horizontalBalloonMedia.addEventListener('change', queueLayout);
         window.addEventListener('scroll', queueScroll, { passive: true });
         window.addEventListener('wheel', resumeNativeScroll, {
           passive: true,
@@ -1559,16 +1645,17 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
           window.removeEventListener('keydown', scrollWithKey);
           compass?.removeEventListener('click', returnFromBench);
           window.removeEventListener('resize', queueLayout);
+          horizontalBalloonMedia.removeEventListener('change', queueLayout);
           layoutObserver?.disconnect();
           trigger.removeAttribute('data-animal-encounters');
           landscape.style.removeProperty('transform');
           flights.forEach(({ element }) => {
-            element.style.removeProperty('display');
             element.style.removeProperty('opacity');
           });
-          flightObserver?.disconnect();
-          flightArtwork.forEach((art) => art.removeAttribute('data-offstage'));
-          footprints.forEach(({ fade }) => fade?.cancel());
+          footprints.forEach(({ element, fade }) => {
+            fade?.cancel();
+            element.removeAttribute('data-active');
+          });
           foreground?.style.removeProperty('transform');
           setRestMessage(false);
           overlookBirds?.dispose();
@@ -1577,6 +1664,9 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
           body.removeAttribute('transform');
           limbs.forEach(({ element }) => element.removeAttribute('transform'));
           position.setAttribute('transform', 'translate(194 418)');
+          animalFigures.forEach((animal) =>
+            animal.removeAttribute('data-speaking'),
+          );
           chapters.forEach((chapter: HTMLElement): void => {
             chapter.removeAttribute('data-near-animal');
             chapter.removeAttribute('data-bubble-side');
@@ -1601,14 +1691,15 @@ export const ForestWalk = memo(function ForestWalk(): React.JSX.Element {
       <div className="forest-landscape" ref={camera}>
         <img
           className="forest-backdrop"
-          src={trailBackdrops.day}
+          src="./trail-day.svg"
+          fetchPriority="high"
           width="500"
           height="460"
           alt=""
         />
         <img
           className="forest-backdrop forest-backdrop-night"
-          src={trailBackdrops.night}
+          src="./trail-night.svg"
           width="500"
           height="460"
           alt=""
