@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <path id="pine" d="M0 0 18 39H9l20 32H16l25 36H5v20H-5v-20h-36l25-36h-13L-9 39h-9Z"/>
+  </defs>
+  <g fill="#142e28">
+    <use href="#pine" transform="translate(62 48) scale(3.4)"/>
+    <use href="#pine" transform="translate(156 195) scale(2.3)"/>
+    <use href="#pine" transform="translate(1151 91) scale(3.1)"/>
+    <use href="#pine" transform="translate(1068 231) scale(1.9)"/>
+    <path d="M0 399q72-20 143 13t145 58H0Zm1200-30q-74 3-122 42t-117 59h239Z"/>
+  </g>
+  <g fill="none" stroke="#142e28" stroke-width="4" stroke-linecap="round">
+    <path d="M33 466q2-29-15-47m16 32q11-23 26-29m102 47q-3-22-14-33m15 21q10-18 21-21m958 34q5-37 25-51m-26 37q-6-25-20-34"/>
+  </g>
+</svg>

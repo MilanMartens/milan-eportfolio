@@ -27,13 +27,26 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install dependencies
         run: npm install
 
       - name: Build
         run: npm run build
+
+      - name: Install new portfolio dependencies
+        run: npm ci
+        working-directory: new
+
+      - name: Build new portfolio
+        run: npm run build
+        working-directory: new
+
+      - name: Add new portfolio to Pages artifact
+        run: |
+          mkdir dist/new
+          cp -a new/dist/. dist/new/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

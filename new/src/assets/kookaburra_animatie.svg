@@ -1,0 +1,212 @@
+<svg id="kookaburra-svg" viewBox="-40 -30 700 660" xmlns="http://www.w3.org/2000/svg" width="700" height="660"><style>
+    @keyframes unifiedBodyFlight {
+      0%, 100% { transform: translateY(calc(-16px * var(--bird-flight, 1))) rotate(calc(36deg * var(--bird-flight, 1))); }
+      28% { transform: translate(calc(-8px * var(--bird-flight, 1)), calc(14px * var(--bird-flight, 1))) rotate(calc(42deg * var(--bird-flight, 1))); }
+      62% { transform: translate(calc(12px * var(--bird-flight, 1)), calc(-22px * var(--bird-flight, 1))) rotate(calc(33deg * var(--bird-flight, 1))); }
+    }
+    @keyframes frontWingFlap {
+      0%, 100% { transform: rotate(calc(-18deg * var(--bird-flight, 1))) scaleY(calc(.52 - 1.07 * var(--bird-flight, 1))) skewX(calc(12deg * var(--bird-flight, 1))); }
+      28% { transform: rotate(calc(-34deg * var(--bird-flight, 1))) scaleY(calc(.52 - 1.44 * var(--bird-flight, 1))) skewX(calc(18deg * var(--bird-flight, 1))); }
+      62% { transform: rotate(calc(22deg * var(--bird-flight, 1))) scaleY(calc(.52 + .53 * var(--bird-flight, 1))) skewX(calc(-10deg * var(--bird-flight, 1))); }
+    }
+    @keyframes tailFlightTrim {
+      0%, 100% { transform: rotate(calc(58deg - 68deg * var(--bird-flight, 1))) scaleY(calc(1 - .04 * var(--bird-flight, 1))); }
+      28% { transform: rotate(calc(58deg - 77deg * var(--bird-flight, 1))) scaleY(calc(1 + .05 * var(--bird-flight, 1))); }
+      62% { transform: rotate(calc(58deg - 61deg * var(--bird-flight, 1))) scaleY(calc(1 - .07 * var(--bird-flight, 1))); }
+    }
+    #bird-flight-root { transform-origin: 280px 260px; animation: unifiedBodyFlight 0.78s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; animation-play-state: var(--bird-animation-state, running); }
+    #front-wing { transform-origin: 258px 232px; animation: frontWingFlap 0.78s cubic-bezier(0.42, 0, 0.25, 1) infinite; animation-play-state: var(--bird-animation-state, running); }
+    #tail-assembly { transform-origin: 195px 355px; animation: tailFlightTrim 0.78s ease-in-out infinite; animation-play-state: var(--bird-animation-state, running); }
+    #bird-feet { transform-origin: 270px 395px; transform: scaleY(calc(2.4 - 1.4 * var(--bird-flight, 1))); }
+  </style>
+                <defs>
+                    <!-- Kleurverlopen exact afgestemd op de geometrische vlakken van de referentie -->
+                    
+                    <!-- Crème & Wit voor kruin, wang en borst -->
+                    <linearGradient id="cream-crown" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fff8ee"/>
+                        <stop offset="55%" stop-color="#faebd7"/>
+                        <stop offset="100%" stop-color="#e8d5be"/>
+                    </linearGradient>
+                    <linearGradient id="cream-shadow" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#e5dccb"/>
+                        <stop offset="100%" stop-color="#bdb29e"/>
+                    </linearGradient>
+                    <linearGradient id="cream-chest" x1="20%" y1="0%" x2="80%" y2="100%">
+                        <stop offset="0%" stop-color="#fdf7ee"/>
+                        <stop offset="65%" stop-color="#efe3d1"/>
+                        <stop offset="100%" stop-color="#d5c6b0"/>
+                    </linearGradient>
+
+                    <!-- Donkerbruin en warm kastanjebruin -->
+                    <linearGradient id="eye-band-brown" x1="0%" y1="0%" x2="100%" y2="80%">
+                        <stop offset="0%" stop-color="#5a3222"/>
+                        <stop offset="60%" stop-color="#6b3a26"/>
+                        <stop offset="100%" stop-color="#442317"/>
+                    </linearGradient>
+                    <linearGradient id="warm-chestnut" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#b86b43"/>
+                        <stop offset="50%" stop-color="#964f2e"/>
+                        <stop offset="100%" stop-color="#6c341d"/>
+                    </linearGradient>
+                    <linearGradient id="deep-umber" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#7c432b"/>
+                        <stop offset="100%" stop-color="#4e281a"/>
+                    </linearGradient>
+
+                    <!-- Snavel (Grijs-bruin boven, Feloranje onder) -->
+                    <linearGradient id="beak-upper" x1="0%" y1="0%" x2="100%" y2="60%">
+                        <stop offset="0%" stop-color="#9e877e"/>
+                        <stop offset="55%" stop-color="#7a645c"/>
+                        <stop offset="100%" stop-color="#53423d"/>
+                    </linearGradient>
+                    <linearGradient id="beak-orange" x1="0%" y1="0%" x2="100%" y2="40%">
+                        <stop offset="0%" stop-color="#ff851b"/>
+                        <stop offset="45%" stop-color="#f25c19"/>
+                        <stop offset="100%" stop-color="#c93b0b"/>
+                    </linearGradient>
+
+                    <!-- Karakteristieke Turquoise / Zeegroene vleugel- en staartvlakken -->
+                    <linearGradient id="teal-bright" x1="15%" y1="0%" x2="85%" y2="100%">
+                        <stop offset="0%" stop-color="#6ee7d8"/>
+                        <stop offset="45%" stop-color="#26b8b0"/>
+                        <stop offset="100%" stop-color="#0d7c82"/>
+                    </linearGradient>
+                    <linearGradient id="teal-mid" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#4fd1c5"/>
+                        <stop offset="55%" stop-color="#1ca39e"/>
+                        <stop offset="100%" stop-color="#0b666d"/>
+                    </linearGradient>
+                    <linearGradient id="teal-deep" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#238c8e"/>
+                        <stop offset="100%" stop-color="#0a4c54"/>
+                    </linearGradient>
+                    <linearGradient id="slate-tail" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#375a64"/>
+                        <stop offset="100%" stop-color="#1e343d"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- HOOFDGROEP VOOR DE HORIZONTALE VLIEGBEWEGING VAN DE VOGEL -->
+                <g id="bird-flight-root">
+
+                    <!-- =========================================================
+                         LAAG 2: STAARTVEREN (Diep verankerd in #unified-body zonder naad)
+                         ========================================================= -->
+                    <g id="tail-assembly" stroke="#121118" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+                        <!-- Verlengde staartwortel die ruim onder de stuit van #unified-body schuift -->
+                        <polygon points="168,332 236,336 242,384 165,462 152,372" fill="url(#deep-umber)"/>
+                        <!-- Bovenste leigrijze staartveer -->
+                        <polygon points="152,372 165,462 38,548 118,395" fill="url(#slate-tail)"/>
+                        <!-- Middelste turquoise staartpunt -->
+                        <polygon points="165,462 155,568 95,508" fill="url(#teal-deep)"/>
+                        <!-- Onderste heldere turquoise hoofdstaartveer -->
+                        <polygon points="242,384 264,398 155,568 165,462" fill="url(#teal-bright)"/>
+                        <!-- Lichtfacet op de staart -->
+                        <polygon points="242,384 208,418 165,462" fill="#81e6d9" stroke="none" opacity="0.55"/>
+                    </g>
+
+                    <!-- =========================================================
+                         LAAG 3: ÉÉN VOLLEDIG AANEENGESLOTEN VOGELLICHAAM (#unified-body)
+                         Kop, nek, snavel, borst, rug, buik en ingetrokken pootjes vormen
+                         samen één ononderbroken, waterdicht polygoon-geheel zonder naden.
+                         ========================================================= -->
+                    <g id="unified-body" stroke="#121118" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+                        <!-- 1. KOP & KRUIN (Star verbonden met nek en schouders) -->
+                        <polygon points="182,42 355,68 408,125 305,105 235,102" fill="url(#cream-crown)"/>
+                        <polygon points="195,48 350,72 395,118 335,88" fill="#ffffff" stroke="none" opacity="0.65"/>
+
+                        <!-- Achterhoofd / Nek-driehoek: deelt exacte hoekpunten (182,42), (235,102), (270,155), (185,132) -->
+                        <polygon points="182,42 235,102 270,155 185,132" fill="url(#deep-umber)"/>
+
+                        <!-- Donkerbruine oogband -->
+                        <polygon points="235,102 305,105 408,125 322,155 270,155" fill="url(#eye-band-brown)"/>
+
+                        <!-- Witte wang & keel: sluit naadloos aan op nek (185,132), schouder (172,218) en borst (385,180) -->
+                        <polygon points="185,132 270,155 172,218" fill="url(#cream-shadow)"/>
+                        <polygon points="270,155 322,155 385,180 172,218" fill="url(#cream-crown)"/>
+                        <polygon points="270,155 322,155 365,176 215,206" fill="#ffffff" stroke="none" opacity="0.5"/>
+
+                        <!-- Bovensnavel -->
+                        <polygon points="322,155 408,125 535,154" fill="url(#beak-upper)"/>
+                        <polygon points="355,146 408,130 515,152 420,145" fill="#b8a39a" stroke="none" opacity="0.5"/>
+                        <ellipse cx="398" cy="140" rx="4" ry="2" fill="#14131c" stroke="none"/>
+
+                        <!-- Feloranje ondersnavel -->
+                        <polygon points="322,155 535,154 385,180" fill="url(#beak-orange)"/>
+                        <polygon points="338,157 500,156 410,166" fill="#ffae42" stroke="none" opacity="0.7"/>
+
+                        <!-- Expressief Oog -->
+                        <g id="kookaburra-eye">
+                            <circle cx="310" cy="122" r="17" fill="#121118" stroke="none"/>
+                            <circle cx="310" cy="122" r="11" fill="#3a231c" stroke="none"/>
+                            <circle cx="310" cy="122" r="6.5" fill="#0d0c10" stroke="none"/>
+                            <circle cx="314" cy="117" r="4.2" fill="#ffffff" stroke="none"/>
+                            <path d="M 284 116 Q 310 102 338 125" fill="none" stroke="#121118" stroke-width="5.5" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- 2. MASSIEVE RUG- EN ROMPVLAKKEN (Delen exacte rand (172,218)-(385,180) met de kop/nek) -->
+                        <!-- Bovenrug / schouderblad (warm kastanjebruin) -->
+                        <polygon points="172,218 385,180 335,230 225,275" fill="url(#warm-chestnut)"/>
+                        <polygon points="184,218 370,185 330,224 242,256" fill="#d98a5f" stroke="none" opacity="0.45"/>
+
+                        <!-- Middenrug & linker flank -->
+                        <polygon points="172,218 225,275 182,332 152,312" fill="url(#deep-umber)"/>
+
+                        <!-- Centrale romp / zijflank -->
+                        <polygon points="225,275 335,230 330,298 242,338 182,332" fill="url(#warm-chestnut)"/>
+
+                        <!-- Onderrug / stuit aansluitend op de staartbasis -->
+                        <polygon points="152,312 182,332 242,338 220,362 152,372" fill="url(#deep-umber)"/>
+
+                        <!-- Onderbuik overgang -->
+                        <polygon points="182,332 242,338 232,395 162,378" fill="url(#eye-band-brown)"/>
+
+                        <!-- 3. VOORZIJDE BORST & BUIK -->
+                        <!-- Bovenste borstvlak (crèmewit) -->
+                        <polygon points="385,180 415,232 415,302 335,230" fill="url(#cream-chest)"/>
+                        <polygon points="385,180 415,232 365,212" fill="url(#cream-shadow)" stroke="none"/>
+
+                        <!-- Warmbruine borstflank -->
+                        <polygon points="335,230 415,302 330,298" fill="url(#warm-chestnut)"/>
+                        <polygon points="330,298 415,302 328,376" fill="url(#deep-umber)"/>
+
+                        <!-- Gestroomlijnde onderbuik (crèmewit) -->
+                        <polygon points="242,338 330,298 328,376 270,410 232,395" fill="url(#cream-chest)"/>
+
+                        <!-- Ingetrokken pootjes strak tegen de onderbuik gevouwen tijdens de vlucht -->
+                         <g id="bird-feet">
+                             <polygon points="232,395 270,410 218,408" fill="#1b262c"/>
+                             <polygon points="270,410 315,388 292,414 252,414" fill="url(#deep-umber)"/>
+                         </g>
+
+                        <!-- Vast schoudergewricht op de romp voor een natuurlijke vleugelbevestiging -->
+                        <polygon points="236,226 276,216 282,246 242,254" fill="#121118" stroke="none"/>
+                    </g>
+
+                    <!-- =========================================================
+                         LAAG 4: ÉÉN STRAAK, NAADLOOS GEHEEL VOOR DE VLEUGEL
+                         Scharniert als één solide vleugel vanuit het vaste schoudergewricht
+                         ========================================================= -->
+                    <g id="front-wing" stroke="#121118" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+                        <!-- Schouderdekveren (warm kastanjebruin) -->
+                        <polygon points="188,215 305,198 282,265 145,310" fill="url(#warm-chestnut)"/>
+                        <polygon points="196,218 298,202 284,238 172,286" fill="#d98a5f" stroke="none" opacity="0.55"/>
+
+                        <!-- Binnenste armpennen (helder turquoise) -->
+                        <polygon points="145,310 282,265 255,342 128,365" fill="url(#teal-bright)"/>
+                        <polygon points="154,308 276,270 264,308 165,342" fill="#81e6d9" stroke="none" opacity="0.45"/>
+
+                        <!-- Voorste vleugelrand tot aan de punt (direct aansluitend op 145,310 - 128,365) -->
+                        <polygon points="145,310 128,365 22,478 78,358" fill="url(#teal-bright)"/>
+                        <polygon points="142,316 126,352 42,456 84,364" fill="#99f6e4" stroke="none" opacity="0.5"/>
+
+                        <!-- Middelste grote slagpen -->
+                        <polygon points="128,365 198,352 92,482 22,478" fill="url(#teal-mid)"/>
+
+                        <!-- Achterste diep-turquoise vleugelrand -->
+                        <polygon points="198,352 255,342 152,465 92,482" fill="url(#teal-deep)"/>
+                    </g>
+
+                </g>
+            </svg>

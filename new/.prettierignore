@@ -1,0 +1,8 @@
+node_modules
+dist
+package-lock.json
+.agents
+.vite
+public/kookaburra.svg
+public/kookaburra_animatie.svg
+public/

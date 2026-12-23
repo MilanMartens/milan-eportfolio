@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 460">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#224953"/>
+      <stop offset="1" stop-color="#a8ad79"/>
+    </linearGradient>
+    <linearGradient id="trail" x2="0" y2="1">
+      <stop stop-color="#c3b28e"/>
+      <stop offset=".48" stop-color="#d1b487"/>
+      <stop offset="1" stop-color="#cba675"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#648d80"/>
+      <stop offset="1" stop-color="#3d6863"/>
+    </linearGradient>
+    <path id="pine" d="M0 0 19 35H11l17 25H15l20 26H4v12h-8V86h-31l20-26h-13l17-25h-8Z"/>
+    <g id="canopy-pines">
+      <use href="#pine" transform="translate(46 117) scale(.95)"/>
+      <use href="#pine" transform="translate(98 135) scale(.8)"/>
+      <use href="#pine" transform="translate(158 140) scale(.85)"/>
+      <use href="#pine" transform="translate(229 162) scale(.85)"/>
+      <use href="#pine" transform="translate(397 123) scale(.9)"/>
+      <use href="#pine" transform="translate(469 105) scale(1.15)"/>
+    </g>
+    <g id="foreground-pines">
+      <use href="#pine" transform="translate(35 134) scale(2)"/>
+      <use href="#pine" transform="translate(116 206) scale(1.35)"/>
+      <use href="#pine" transform="translate(432 161) scale(1.85)"/>
+      <use href="#pine" transform="translate(491 190) scale(2.55)"/>
+    </g>
+    <g id="fern">
+      <path fill="#658873" d="M0 0q-1-11-11-16 2 8 7 10-7-3-10-1 6 5 14 7Zm0 0q1-14 9-20 0 8-4 12 7-5 11-4-6 6-16 12Z"/>
+      <path fill="#83a082" d="M0 0q1-9 17-10-4 7-17 10Z"/>
+    </g>
+    <g id="stones">
+      <path fill="#46675c" d="m0 0 5-5 8-1 6 6Zm13 0 5-4 5 1 5 3Z"/>
+      <path fill="#718d7c" d="m5-5 8-1 3 3-10 1Z"/>
+    </g>
+    <g id="stump">
+      <path fill="#705944" d="m0 2 5-5 1-9 11-1 3 10 6 5-8-1-5 3-4-3Z"/>
+      <path fill="#af946a" d="m6-12 5-3 6 2-5 3Z"/>
+      <path fill="#856b50" d="m11-9 4-2 2 10-4 2Z"/>
+    </g>
+    <path id="ridge" d="m433 112-52 51-33 24-27 25-15 30h194v-70Z"/>
+    <path id="forest-floor" d="M0 213Q130 176 245 225t255-15v250H0Z"/>
+    <mask id="trail-behind-ridge" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="460">
+      <path fill="white" d="M0 0h500v460H0Z"/>
+      <use href="#ridge" fill="black"/>
+      <use href="#forest-floor" fill="white"/>
+    </mask>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h500v460H0z"/>
+  <path fill="#ebd9a0" opacity=".27" d="M45 103q27-12 55-5t60-4q28-10 64 5-46 6-90 2t-89 2Zm254 41q58-15 105-4 38 6 85 0-48 13-98 6t-92-2Z"/>
+  <path fill="#6a8980" d="M160 186l77-96 29-34 25 30 23 14 29-29 65 78 28 37Z"/>
+  <path fill="#a5ad92" d="m237 90 29-34 25 30-13-5-7 8-7-17-10 15-7-2Zm83 5 23-24 34 41-15-9-6 2-12-19-9 13-8-4Z"/>
+  <path fill="#597d73" d="m267 86 13 24 15 11 19 35-33-14-26-35Zm76 10 18 27 19 13 25 32-37-22-12-6Z"/>
+  <path fill="#54786b" d="M0 212 99 120l78 67 52-52 8-3 32-1 12-1 66 43 86-61 67 60v288H0Z"/>
+  <path fill="#76917b" opacity=".48" d="m52 164 47-44 31 27-27-10-18 20-12-4Zm346-27 35-25 46 41-45-27-14 11Z"/>
+  <path id="overlook-ledge" fill="#668474" d="m229 135 8-3 32-1 12-1 9 6-14 8-12 3-27-1-12-3Z"/>
+  <path fill="#4d7165" d="m225 143 12 3 27 1 12-3-18 12-23-1-29 3Z"/>
+  <use href="#ridge" fill="#507468"/>
+  <use href="#canopy-pines" fill="#365e51"/>
+  <use href="#forest-floor" fill="#294d40"/>
+  <path fill="#414b39" d="M226 224q10-9 23-12l18-3-8 4q-17 1-29 12Z"/>
+  <path fill="#56765e" d="m254 213 9-10 7-2-3 5 8-1-3 4-13 5Z"/>
+  <path fill="#416451" d="M0 268q57-36 113-19t111 1q-45 34-108 21T0 298Z"/>
+  <path fill="#577c68" d="M500 208q-59-7-93 17c-26 16-9 28-35 45-18 12-29 24-19 38 16 24 83 15 147 40v-47q-96-1-106-11c-8-7 22-18 23-35 2-21 45-27 83-24Z"/>
+  <path fill="url(#river)" d="M500 214q-55-8-88 15c-24 17-11 27-34 44-16 12-25 22-17 32 17 20 83 14 139 35v-32q-88-5-106-13c-16-8 18-21 19-40 1-21 43-30 87-29Z"/>
+  <path fill="none" stroke="#abd2ba" stroke-width="1" opacity=".44" stroke-linecap="round" d="M379 280q9-6 13-12m31-37q13-7 24-8m-63 81q13 5 28 5m16 2q8 1 13 2"/>
+  <path fill="#63816a" opacity=".65" d="M0 311q79-29 158-18-65-1-158 29Z"/>
+  <path fill="url(#trail)" d="M189 230q8 1 16 9 5 5 15 7l-6 7q-9-3-15-10-5-7-12-10Z"/>
+  <path
+    fill="url(#trail)"
+    mask="url(#trail-behind-ridge)"
+    d="M79 460C111 402 204 385 252 353c53-35 23-51-28-68-58-19-41-41 9-51 40-8 85-9 95-25 8-13-40-16-39-32 1-8 16-11 12-17C294 151 281 146 277 139c-3-5 0-8 3-5 7 8 15 15 24 23 10 9-6 15-8 21-4 11 47 15 43 32-5 23-61 29-99 39-37 10-30 18 1 28 54 18 104 34 83 73-23 42-88 60-123 110Z"
+  />
+  <use href="#pine" fill="#365e51" transform="translate(161 184) scale(.43)"/>
+  <g id="trail-cabin" transform="translate(-70 88)">
+    <path fill="#233e34" opacity=".65" d="M235 144l18-6 16 3-10 5-18 2Z"/>
+    <path fill="#9b805d" d="m241 126 13-9 5 9v18l-17-2Z"/>
+    <path fill="#7b654d" d="m258 123 12 4-1 14-11 4Z"/>
+    <path fill="#806b56" d="m263 113 4-1v9l-4-2Z"/>
+    <path fill="#63463d" d="m236 128 11-15 12-2 14 17-15-.5-5-9-11 11Z"/>
+    <path fill="#856851" d="m236 128 11-15 12-2-6 7.5-11 11Z"/>
+    <path fill="none" stroke="#6b5945" stroke-width=".6" opacity=".8" d="m242 135 15 1m-15 2 15 1m2-5 10-3m-10 8 10-3"/>
+    <path fill="#e1bd79" stroke="#705944" stroke-width=".8" d="M245 128l7 .5v5l-7-.5Z"/>
+    <path stroke="#705944" stroke-width=".65" d="m248.5 129 v4"/>
+    <path fill="#43574b" d="m260 135 6-2v9l-6 2Z"/>
+    <path fill="#8e8164" d="m259 144 7-2 2 .7-7 2Z"/>
+  </g>
+  <use href="#fern" transform="translate(171 236) scale(.43)"/>
+  <use href="#stones" transform="translate(197 245) scale(.32)"/>
+  <use href="#fern" transform="translate(238 145) scale(.3)"/>
+  <use href="#stones" transform="translate(269 147) scale(.27)"/>
+  <g id="tyria-waypoint" stroke-linejoin="round">
+    <path fill="#46675c" d="m261 318 4-5 7 1 3 5-7 2Z"/>
+    <path fill="#86b9ae" stroke="#527c70" stroke-width=".65" d="m268 306 4 5-4 6-4-6Z"/>
+    <path fill="none" stroke="#c4dbb8" stroke-width=".55" d="m268 307 1 4-1 4m-3-4h6"/>
+  </g>
+  <g id="rugby-ball" transform="translate(239 347) rotate(-24)">
+    <ellipse rx="4.3" ry="2.4" fill="#a27f61" stroke="#705944" stroke-width=".7"/>
+    <path d="M-1.8 0h3.6m-2.7-.7V.7M0-.7V.7m.9-.7V.7" fill="none" stroke="#e4cda9" stroke-width=".4"/>
+  </g>
+  <g aria-hidden="true">
+    <use href="#fern" transform="translate(125 413) scale(.8)"/>
+    <use href="#fern" transform="translate(324 366) scale(1.25)"/>
+    <use href="#fern" transform="translate(246 340) scale(.95)"/>
+    <use href="#fern" transform="translate(158 291) scale(.85)"/>
+    <use href="#fern" transform="translate(289 267) scale(.75)"/>
+    <use href="#fern" transform="translate(313 240) scale(.55)"/>
+    <use href="#stones" transform="translate(299 392) scale(1.15)"/>
+    <use href="#stones" transform="translate(235 331) scale(.75)"/>
+    <use href="#stones" transform="translate(263 269) scale(.85)"/>
+    <use href="#stones" transform="translate(252 210) scale(.55)"/>
+    <use href="#stones" transform="translate(310 161) scale(.38)"/>
+    <use href="#stump" transform="translate(333 296) scale(.9)"/>
+  </g>
+  <g id="owl-pine">
+    <path fill="#705944" d="m349 249 9-6 2-36 2-32 4 1 1 36 2 32 8 5-10-1-4 3-5-3Z"/>
+    <path fill="#856b50" d="m363 187 3 2-1 35 1 19-4 3 1-28Z"/>
+    <path fill="#365e51" d="m364 151 13 23h-7l13 17-11-3 10 11-17-4-18 4 9-11-10 2 12-16h-7Z"/>
+    <path fill="#416451" d="m364 151 4 22h-5l7 14-7-2 2 10-18 4 9-11-10 2 12-16h-7Z"/>
+    <path fill="#705944" d="m365 212-10-2-9-1-8-3 9 .3 9 .5 7 1Z"/>
+    <path fill="none" stroke="#af946a" stroke-width=".75" stroke-linecap="round" d="m344 206.4 11 .5 7 1"/>
+  </g>
+  <use href="#foreground-pines" fill="#17372f"/>
+  <path fill="#142e28" d="M0 385q52-15 109 75H0Zm500-33q-86 35-105 108h105Z"/>
+</svg>
