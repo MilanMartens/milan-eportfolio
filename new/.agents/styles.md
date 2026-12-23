@@ -1,5 +1,9 @@
 # Visuele stijl
 
+Deze gids beschrijft de site in `new/`. De code is de bron voor exacte
+waarden, breekpunten en interacties. Zie de [werkafspraken](AGENTS.md) voor de
+controles en het [inhoudsplan](content.md) voor de leesroute, teksten en credits.
+
 ## Concept
 
 Mijn portfolio is een interactieve wereld geïnspireerd op Guild Wars 2.
@@ -43,15 +47,32 @@ vaardigheden en contactgegevens kunnen vinden.
 
 ## Styling
 
-- Volg de bestaande componentstijlen in `src/styles.css`, dat Tailwind CSS
-  importeert. Houd vaste tokens in `@theme` en thema-afhankelijke kleuren
-  in de gedeelde `:root`-variabelen met `light-dark()`.
-- Gebruik herbruikbare componenten voor onderdelen met dezelfde functie.
+- Volg de bestaande componentstijlen in [`src/styles.css`](../src/styles.css),
+  dat Tailwind CSS importeert. Houd vaste tokens in `@theme` en
+  thema-afhankelijke kleuren in de gedeelde `:root`-variabelen met `light-dark()`.
+- Zoek in [`src/components/`](../src/components/) eerst een bestaand onderdeel
+  met dezelfde functie.
 - Gebruik eigen CSS wanneer iets niet praktisch met Tailwind CSS kan.
+
+### Afstanden en breedtes
+
+- Gebruik `--space-xs` tot en met `--space-xl` voor componentafstanden en
+  `--space-section` voor de gedeelde grotere afstand. Geef een nieuwe afstand
+  die op meerdere plekken terugkomt één semantische naam in de stylesheet.
+  Houd SVG-coördinaten en tekenkundige afstanden bij de illustratie.
+- De gedeelde `.container` centreert de inhoud tot maximaal `1200px` met
+  `--page-gutter` aan beide zijden: `--space-lg` op smalle schermen en
+  `--space-xl` vanaf `700px`. Op brede schermen krijgen de grote secties ook
+  meer verticale ruimte.
+- Gebruik `--control-target` als ondergrens voor klikzones (44 × 44
+  CSS-pixels) en `--focus-width` voor de gedeelde focusomlijning.
 
 ## Kleuren
 
-Gebruik de gedeelde kleurvariabelen bovenaan `src/styles.css`.
+Gebruik de semantische variabelen bovenaan
+[`src/styles.css`](../src/styles.css), zoals `--forest-surface` voor
+bosvlakken, `--paper-*` voor veldnotities, `--wood-*` voor houten borden en
+`--journey-note` voor vertelballonnen.
 
 - **Dag:** lichte zand- en papiertinten, zachtgroene bosvlakken en oker
   als accent.
@@ -66,19 +87,26 @@ Gebruik de gedeelde kleurvariabelen bovenaan `src/styles.css`.
   dezelfde donkergroene achtergrond als het kompas, met contrasterende
   zon- en maaniconen.
 
-Gebruik goud als pagina-accent voor Contact. Wissel kleurrijke vlakken af
+`--page-accent` gebruikt turquoise op Home, Over mij en Projecten en goud
+op Contact. Gebruik de tekst- en actiekleuren die bij het gekozen materiaal
+en thema horen. Wissel kleurrijke vlakken af
 met rustige vlakken. Controleer bij iedere wijziging voldoende contrast voor
 tekst, focusstaten en interactieve onderdelen; gebruik geen lichte tekst op
 de lichte vlakken of donkere tekst op de donkere vlakken.
 
 ## Lettertypes
 
-- Gebruik Cinzel voor mijn naam en grote titels.
-- Gebruik Barlow voor gewone tekst en langere beschrijvingen.
-- Gebruik Barlow Condensed voor korte labels en technische details.
+- Gebruik Cinzel (`--font-display`) voor het beeldmerk, de naam in de
+  footer en grote titels.
+- Gebruik Barlow (`--font-body`) voor gewone tekst en langere beschrijvingen.
+- Gebruik Barlow Condensed (`--font-label`) voor navigatie, korte labels en
+  technische details. Navigatie en kleine bovenlabels gebruiken hoofdletters
+  en extra letterafstand.
 - Gebruik duidelijke verschillen in grootte en gewicht om de hiërarchie
   zichtbaar te maken.
-- Voeg passende fallback-lettertypes toe.
+- De lettertypes worden lokaal geladen uit [`public/fonts/`](../public/fonts/).
+  Gebruik de bestaande terugvallettertypes uit de tokens (Georgia of Arial,
+  gevolgd door de passende generieke familie).
 - Zorg dat tekst op alle schermformaten goed leesbaar blijft.
 
 ## Pagina's en lay-out
@@ -100,7 +128,31 @@ De website bestaat uit afzonderlijke pagina's:
 - Geef projecten en afbeeldingen voldoende ruimte.
 - Vermijd horizontaal scrollen.
 
+### Mobiel en desktop
+
+De breekpunten horen bij de ruimte die een component nodig heeft. De
+mediaqueries in [`src/styles.css`](../src/styles.css) zijn leidend.
+
+- **Vanaf 700 px:** merk en hoofdnavigatie staan op één rij. Op smallere
+  schermen staat de navigatie onder het merk en mag ze omlopen. De intro van
+  Over mij, het reisdagboek, de Home-projectselectie en Contact krijgen vanaf
+  dit breekpunt twee kolommen.
+- **Vanaf 850 px:** de projectenroute loopt midden tussen afwisselende
+  wegwijzers en veldnotities. Daaronder staan bord en notitie in leesvolgorde
+  naast een pad aan de zijkant.
+- **Vanaf 900 px:** de preview en tekst in het projectdossier kunnen naast
+  elkaar; op smallere schermen staan ze onder elkaar.
+- **Vanaf 950 px:** de vaardighedenkaart en de geselecteerde veldnotitie
+  staan naast elkaar; op kleinere schermen staat de notitie onder de kaart.
+- **Home op smalle schermen en korte liggende aanraakschermen:** de actieve
+  dierballon staat onder de wandelbediening en houdt rekening met de veilige
+  schermranden. Op ruimere schermen volgt de ballon het dier. De route behoudt
+  haar lengte als de mobiele browserbalk in- of uitschuift.
+
 ### Over mij
+
+Bron: [`About.tsx`](../src/components/pages/About.tsx) en
+[`SkillNoteAnimal.tsx`](../src/components/atoms/SkillNoteAnimal.tsx).
 
 - Wissel bosvlakken af met rustige sectievlakken uit het gekozen thema.
   Gebruik `public/bos-voorgrond.svg` voor de silhouetten en zachte
@@ -163,6 +215,10 @@ De website bestaat uit afzonderlijke pagina's:
 
 ## Illustratie van het wandelpad op Home
 
+Bron: [`Home.tsx`](../src/components/pages/Home.tsx),
+[`ForestWalk.tsx`](../src/components/organisms/ForestWalk.tsx) en
+[`bosroute.svg`](../src/assets/bosroute.svg).
+
 - Gebruik geometrische vormen en gedempte bos-, rots- en houtkleuren.
   Laat wegwijzers, het huisje en de rustplek aansluiten op de
   terreinlijnen. Houd de borden leesbaar.
@@ -174,11 +230,15 @@ De website bestaat uit afzonderlijke pagina's:
   het uitzicht gericht. Gebruik kleine contactschaduwen bij de poten
   en spaarzame begroeiing.
 - Houd tekstballonnen compact en leesbaar, zonder bovenlabels of lege
-  ruimte boven de titel. Laat ze met hun dier
-  meebewegen en zacht verschijnen of vervagen. Vermijd waar mogelijk
-  overlap met het pad, dieren en wegwijzers.
+  ruimte boven de titel. Laat ze zacht verschijnen of vervagen. Vermijd waar
+  mogelijk overlap met het pad, dieren en wegwijzers; volg voor plaatsing de
+  afspraken onder ‘Mobiel en desktop’.
 
 ## Rondvliegende vogels
+
+Bron: [`ForestBirds.tsx`](../src/components/organisms/ForestBirds.tsx),
+[`overlookBirdMotion.ts`](../src/lib/overlookBirdMotion.ts) en
+[`kookaburra_animatie.svg`](../src/assets/kookaburra_animatie.svg).
 
 - Laat de vogels alleen binnen de bosillustratie op Home vliegen.
 - Gebruik `src/assets/kookaburra_animatie.svg` ook voor de kookaburra’s die
@@ -207,6 +267,14 @@ ook voor kleine en herbruikbare onderdelen.
 
 ### Navigatie
 
+[`Layout.tsx`](../src/components/templates/Layout.tsx) deelt de hoofdnavigatie
+over de vier pagina’s en de footer over Over mij, Projecten en Contact.
+`aria-current="page"` markeert de huidige link met turquoise tekst en een
+onderrand. De [dag-/nachtschakelaar](../src/components/atoms/TrailControls.tsx)
+staat in de navigatie en blijft op Home bij het kompas bereikbaar zodra de
+header uit beeld is. [`theme-init.js`](../src/theme-init.js) kiest vóór de
+eerste weergave de opgeslagen voorkeur of het systeemthema.
+
 - Geef de navigatie een vormgeving die past bij een avonturenkaart
   of reislogboek.
 - Maak de huidige pagina duidelijk herkenbaar.
@@ -214,6 +282,8 @@ ook voor kleine en herbruikbare onderdelen.
 
 ### Knoppen en links
 
+- Gebruik links voor navigatie en knoppen voor acties, ook als een knop
+  visueel de bestaande `.text-link`-stijl gebruikt.
 - Gebruik een herkenbare stijl die past bij het thema van de wereld.
 - Maak primaire en secundaire acties duidelijk van elkaar te
   onderscheiden.
@@ -225,6 +295,11 @@ ook voor kleine en herbruikbare onderdelen.
 - Zorg dat links duidelijk maken waar ze naartoe leiden.
 
 ### Projecten
+
+Bron: [`ProjectsPage.tsx`](../src/components/pages/ProjectsPage.tsx),
+[`ProjectEntry.tsx`](../src/components/molecules/ProjectEntry.tsx),
+[`ProjectCard.tsx`](../src/components/molecules/ProjectCard.tsx) voor Home en
+[`GithubProjects.tsx`](../src/components/organisms/GithubProjects.tsx).
 
 - Centreer de introductietitel in een bosvlak
   met het bestaande `public/bos-voorgrond.svg`. Gebruik golvende
@@ -253,8 +328,12 @@ ook voor kleine en herbruikbare onderdelen.
   bosgrond met gras en steentjes. Laat de bestaande kookaburra rechts op
   de bovenrand rusten, met de poot op het hout en zonder overlap met
   titel of kaartjes.
+- Houd de laad-, lege en foutstatus van het GitHub-bord herkenbaar van
+  elkaar. Laat de link naar het GitHub-profiel ook bij uitval staan.
 
 ### Contact
+
+Bron: [`Contact.tsx`](../src/components/pages/Contact.tsx).
 
 - Zet de uitnodiging op brede schermen links en het houten infobord
   rechts. Stapel beide op kleine schermen. Behoud de
@@ -268,6 +347,10 @@ ook voor kleine en herbruikbare onderdelen.
 
 ### Informatievlakken en dialoogvensters
 
+- Hergebruik [`ProjectDetailsDialog.tsx`](../src/components/organisms/ProjectDetailsDialog.tsx)
+  op Home en Projecten. Houd toetsenbordfocus in het open dossier en geef
+  die bij sluiten terug aan de knop die het dossier opende. Escape sluit
+  eerst de vergrote afbeelding als die openstaat.
 - Laat informatievlakken aansluiten bij de sfeer van een reislogboek,
   kaart of avonturenverslag.
 - Zorg dat tekst altijd voldoende contrast en ruimte heeft.
@@ -282,7 +365,8 @@ ook voor kleine en herbruikbare onderdelen.
 
 ### Afbeeldingen en placeholders
 
-- Gebruik `PortfolioImage` voor ontbrekende of onbereikbare beelden waar
+- Gebruik [`PortfolioImage.tsx`](../src/components/atoms/PortfolioImage.tsx)
+  voor ontbrekende of onbereikbare beelden waar
   het beeldvak deel uitmaakt van de lay-out, zoals de projectselectie op
   Home. Het gedeelde dossier gebruikt één thema-afhankelijke placeholder met
   bossilhouetten als er geen bruikbare beelden zijn. Laat het beeldvak op
@@ -304,10 +388,15 @@ ook voor kleine en herbruikbare onderdelen.
 
 ## Animaties en interactie
 
+[`ForestWalk.tsx`](../src/components/organisms/ForestWalk.tsx) en
+[`journeyProgress.ts`](../src/lib/journeyProgress.ts) zijn de bron voor de
+scrollgestuurde wandeling.
+
 - Gebruik animaties om het gevoel te versterken dat de bezoeker door
   een levende wereld reist.
 - Op Home volgen de wandelaar, camera, voetsporen en vertelballonnen de
-  werkelijke scrollpositie. Voeg geen tweede uitloop toe aan native
+  werkelijke scrollpositie. Behoud één gedeelde scroll-update voor wandelaar
+  en camera. Voeg geen tweede uitloop toe aan native
   scrollinput. De kaart op Over mij en de route op Projecten blijven
   statisch; bij een andere dierkeuze bewegen alleen tekst en illustraties
   in het vaardigheidspaneel.
@@ -331,8 +420,10 @@ Over mij. RugbyPulse komt terug in de wandeling en op Projecten.
 - Gebruik semantische HTML.
 - Zorg dat alle interactieve onderdelen met een toetsenbord bedienbaar
   zijn.
-- Voorzie een duidelijk zichtbare focusstaat.
-- Zorg voor voldoende kleurcontrast.
+- Voorzie een duidelijk zichtbare focusstaat en houd selectie ook
+  herkenbaar via een rand, onderstreping of andere vormverandering.
+- Richt op minstens 4,5:1 tekstcontrast en toets in beide thema’s op
+  320 px en desktop, bij 200% browserzoom en met het toetsenbord.
 - Gebruik alternatieve tekst voor afbeeldingen wanneer die inhoud
   toevoegen.
 - Verberg puur decoratieve elementen, zoals rondvliegende vogels, voor
@@ -352,6 +443,4 @@ Over mij. RugbyPulse komt terug in de wandeling en op Projecten.
 - Schrijf duidelijk, persoonlijk en professioneel.
 - Vermijd algemene marketingtaal en generieke AI-teksten.
 - Verzin geen informatie over mijn ervaring, vaardigheden of projecten.
-- Volg `.agents/content.md` voor de inhoud en schrijfstijl.
-
-
+- Volg [content.md](content.md) voor inhoud, schrijfstijl en beeldcredits.

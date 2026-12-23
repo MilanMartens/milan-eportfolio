@@ -79,37 +79,223 @@ AI-ontwerpen.
 
 ## 3. Welke keuzes maakte ik zelf?
 
-**Ik maakte van de vaardighedenkaart één zelfstandig onderdeel.** Eerst vroeg
-ik om een interactief paneel én een volledig overzicht eronder. Daarna zag ik
-dat dezelfde informatie dubbel stond en dat de grote kaartjes los op de kaart
-leken te liggen. Ik vroeg het overzicht weg te halen en de categorieën als
-kleine wegwijzers in het landschap te verwerken.
+Ik gebruikte AI om voorstellen uit te werken en gaf feedback op wat ik in de
+site zag. Soms vroeg ik om een detail te verfijnen; soms wilde ik een voorstel
+helemaal terugdraaien. Klik op de vergelijkingsbeelden om de uitsnedes groter
+te bekijken. Bij animaties tonen sommige paren twee momenten van dezelfde
+uitwerking.
 
-In _Persoonlijkere tekst voor About Me_ zijn ook het
-[statische kolommenoverzicht](beelden/over-mij-voor.png) en de
-[vaardigheden langs een verticaal pad](beelden/over-mij-tijdlijn.png) terug
-te vinden. Die horen bij de uitwerking van deze sectie. Met de kaart toon ik
-één groep tegelijk; voor andere groepen is daardoor een extra klik nodig.
+### Home: zelf op pad in plaats van een aparte gids
 
-| Voor: kaart én overzicht                                                                                                                                       | Na: kaart met één paneel                                                                                                |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| [![Boskaart met grote knoppen en het overzicht Alle vaardigheden eronder](beelden/over-mij-kaart-met-overzicht.png)](beelden/over-mij-kaart-met-overzicht.png) | [![Boskaart met geïntegreerde wegwijzers en een notitiepaneel](beelden/over-mij-kaart.png)](beelden/over-mij-kaart.png) |
+In de eerste AI-uitwerking begeleidde een commander de bezoeker. Ik vroeg
+eerst om de grote rondleiding in te korten en besloot daarna de gids helemaal
+weg te halen. Ik wilde de ontdekking laten gebeuren op het bospad zelf:
+scrollen zet de wandelaar in beweging, een klik op een dier brengt je naar
+die halte en wie snel iets zoekt kan de gewone navigatie nemen. Ik heb geen
+aparte opname van de commander-versie. De beelden bij [de drie
+ontwerprichtingen](#2-tussen-welke-drie-ontwerprichtingen-koos-ik) tonen wel
+hoe belangrijk die directe toegang ook in mijn oorspronkelijke portfolio was.
 
-**Ik wilde mezelf breder voorstellen dan via back-endontwikkeling.** Ik vroeg
-om ‘Ik ben Milan’ en om concreet te vertellen dat ik graag met computers werk,
-wil begrijpen waarom iets niet werkt en graag onbekende wandelroutes uitprobeer.
-Ik stuurde ook de Home-ballonnen bij naar korte teksten in de ik-vorm zonder
-genummerde labels. Zo vertelt de route iets over mijn interesses, terwijl de
-projectdossiers laten zien wat ik daadwerkelijk gedaan heb.
+In _Gids en rondleiding verwijderen_ vroeg ik om het pad rond en deels achter
+de bergen te laten slingeren. Ik liet een poging terugdraaien toen het pad
+voor mijn gevoel niet mooi in de berg overliep. Later vond ik de eerste
+stapbeweging te snel: de figuur leek te rennen. Ik vroeg om rustiger stappen
+en om de figuur te laten kijken waar hij werkelijk heen beweegt, ook in een
+bocht of bij terugscrollen. Zo volgt hij het pad zichtbaar in beide richtingen.
+Een later AI-voorstel voor extra introductie en landschapsdiepte liet ik
+terugdraaien. Er is geen betrouwbare voor-en-na-opname van die voorstellen;
+het [Home-beeld](beelden/home-huidige-build.png) toont de richting die ik
+behield. De scrollproblemen zelf beschrijf ik in het volgende onderdeel.
 
-**Ik gaf cv en e-mail een plek bij Contact.** Eerst stonden vooral LinkedIn en
-GitHub op die pagina. Ik leverde mijn e-mailadres aan en vroeg mijn bestaande
-cv over te nemen. Toen het nieuwe bord te veel hoogte innam, vroeg ik om het
-compacter te maken met behoud van de houten stijl en aanklikbare kaartjes.
+### De boxer en de rugzak
 
-| Voor: LinkedIn en GitHub                                                                                            | Latere versie: ook e-mail en cv                                                                 |
-| ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| [![Contactpagina met bruine achtergrond en twee profielopties](beelden/contact-voor.png)](beelden/contact-voor.png) | [![Houten contactbord met vier opties](beelden/contact-met-cv.png)](beelden/contact-met-cv.png) |
+Eerst liep de wandelaar alleen. Ik wilde een boxer die de hele route meegaat
+en een rugzak die voller wordt als teken van wat de wandelaar onderweg leert.
+In _Groeiende rugzak en boxerwandeling_ gaf ik feedback dat de eerste twee
+figuren los van het decor leken te staan. Ik vroeg om dezelfde hoekige
+vormen en lichtere omlijning als bij de bosdieren, met een korte snuit en een
+stevig silhouet voor de boxer. De hond loopt nu mee in beide richtingen en
+zit naast het bankje wanneer de wandelaar neerzit. Dat vond ik overtuigender:
+zijn rol als wandelmaatje loopt door tot de laatste scène. De bagage volgt
+de voortgang en verdwijnt weer in omgekeerde volgorde bij terugscrollen.
+
+| Onderweg: boxer en wandelaar op het pad                                                                                                | Eindpunt: de boxer zit naast het bankje                                                                                                           |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [![De boxer wandelt achter de wandelaar, die een rugzak draagt](beelden/keuze-boxer-onderweg.webp)](beelden/keuze-boxer-onderweg.webp) | [![De boxer zit naast de rustplek, met de volle rugzak bij het bankje](beelden/keuze-boxer-bij-bankje.webp)](beelden/keuze-boxer-bij-bankje.webp) |
+
+_Twee momenten uit de latere uitwerking. Van de wandeling zonder boxer en
+de eerste boxerillustratie heb ik geen duidelijke opname gevonden._
+
+### De dieren vertellen mijn verhaal in zes haltes
+
+De dieren begonnen als aankleding van het bos. Ik vroeg de AI om SVG’s die
+bij mijn kookaburra pasten en liet de te zware zwarte lijnen dunner maken.
+Daarna gaf ik elk dier een eigen deel van het verhaal. Ik wilde mezelf
+breder voorstellen dan via back-endontwikkeling: de ree stelt me kort voor,
+de egel vertelt over wandelen en Guild Wars 2 en de eekhoorn noemt
+technologieën waarmee ik werk. De vos vertelt over mijn aandeel in Feest op
+Tafel en RugbyPulse, de uil noemt ander werk en wijst de weg naar alle
+projecten, en het konijn nodigt uit om contact op te nemen.
+
+Ik corrigeerde ook een misverstand: toen ik vroeg om de egel vóór de
+eekhoorn te laten komen, bedoelde ik de volgorde van de ballonnen. De dieren
+stonden al op de juiste plek. Verder wilde ik korte teksten in de ik-vorm,
+zonder genummerde bovenlabels, die pas bij de betreffende halte verschijnen.
+De vos brengt je dus eerst naar zijn halte; via de knop in de ballon kies
+je zelf of je de twee projecten opent. Zo kan ik onderweg iets inhoudelijks
+vertellen zonder meteen een venster over de wandeling te zetten.
+
+| Vos: twee webapps en mijn bijdrage                                                                                    | Uil: andere projecten en de link naar het overzicht                                                                                     |
+| --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| [![De vos bij het huisje met de ballon Mijn webapps](beelden/keuze-vos-webapps.webp)](beelden/keuze-vos-webapps.webp) | [![De uil op een tak met de ballon Andere projecten](beelden/keuze-uil-andere-projecten.webp)](beelden/keuze-uil-andere-projecten.webp) |
+
+_Twee haltes uit de latere route; er is geen vergelijkbare opname gevonden
+uit de fase waarin de dieren alleen decoratie waren._
+
+**Op mobiel gaf ik de ballon een vaste plek.** De ballon bij het dier kon
+op een smal scherm een deel van het pad en het landschap bedekken. Ik vroeg
+om de wandelaar en het pad zichtbaar te houden. In de uitwerking kreeg één
+compacte ballon een vaste plek onder de bedieningsknoppen. Daarna liet ik
+de losse bolletjes eronder weghalen. Zo blijft de boodschap op een
+voorspelbare plek en kan ik de wandelaar blijven volgen. Op desktop blijft
+de ballon dicht bij het dier.
+
+| Voor: de ballon staat midden in de scène                                                                                                               | Na: de ballon staat onder de bediening, zonder bolletjes                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| [![De webappsballon bij de vos in het midden van het mobiele landschap](beelden/keuze-ballon-mobiel-voor.webp)](beelden/keuze-ballon-mobiel-voor.webp) | [![Dezelfde webappsballon bovenaan, met het pad eronder zichtbaar](beelden/keuze-ballon-mobiel-na.webp)](beelden/keuze-ballon-mobiel-na.webp) |
+
+### Een rustplek die deel uitmaakt van de berg
+
+Het bankje leek eerst te zweven of op een los beige eilandje te staan.
+Ik wilde dat het pad eindigde op de berg en dat de zitting naar het uitzicht
+gericht was. Ik liet het bankje ook aanklikbaar maken en vroeg daarna om de
+wandelaar aan het einde vanzelf te laten zitten. In een tussentijdse video
+zag ik dat hij door het bankje liep en dat zijn voet door het hout kwam.
+Daarom vroeg ik de aanloop en de zithouding opnieuw te bekijken, met de
+rugleuning zichtbaar vóór de zittende figuur. De slotballon verschijnt pas
+wanneer hij zit. Via het kompas kan ik vanuit de scène terug naar het begin.
+
+Ik wilde mijn zelfgemaakte geanimeerde kookaburra alleen in het landschap
+laten vliegen. Voor het einde vroeg ik dat twee vogels op de rugleuning
+landen en daarbij dezelfde kookaburra’s blijven. Een eerdere uitwerking
+leek bij het landen van vogel te wisselen. De rustplek werkt voor mij beter
+als afsluiting wanneer wandelaar, boxer en vogels zichtbaar tot rust komen
+op dezelfde plek.
+
+| Eerder videoframe: voet en bankje vallen over elkaar                                                                                   | Latere opname: de rugleuning blijft voor de wandelaar zichtbaar                                                                                            |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [![Videoframe met de voet vóór het bankje en de boxer op het pad](beelden/keuze-bankje-eerder.webp)](beelden/keuze-bankje-eerder.webp) | [![Wandelaar achter de rugleuning, twee kookaburra’s op het bankje en de boxer ernaast](beelden/keuze-bankje-later.webp)](beelden/keuze-bankje-later.webp) |
+
+_Van het losse eilandje is geen duidelijke opname teruggevonden. Dit paar
+vergelijkt de zithouding en laagvolgorde; de beweging zelf is niet te zien._
+
+### Van daglicht naar een eigen nachtsfeer
+
+Ik vroeg eerst om een dag- en nachtvariant voor de wandeling, met de zon
+rechts en de maan links. Daarna liet ik de themakeuze op alle pagina’s
+terugkomen. Bij een vroege nachtversie vond ik de grote vlakken te groen:
+papieren notities en het dagboek staken weinig af tegen de achtergrond.
+Ik stuurde het palet bij naar nachtblauw en leisteen voor de grote vlakken,
+met warmer bruin voor papier en hout. Zo herkennen bezoekers dezelfde
+omgeving en behouden de onderdelen hun eigen materiaal. Op Home blijft
+het pad op dezelfde plek terwijl het licht omslaat.
+
+| Dag: zon rechts en lichte bergvlakken                                                                                            | Nacht: maan links en koele bergvlakken                                                                                                        |
+| -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| [![Het bergplateau overdag met zon, pad en wandelbediening](beelden/keuze-landschap-dag.webp)](beelden/keuze-landschap-dag.webp) | [![Hetzelfde bergplateau ’s nachts met maan, pad en wandelbediening](beelden/keuze-landschap-nacht.webp)](beelden/keuze-landschap-nacht.webp) |
+
+_De twee beelden tonen de huidige thema’s. De [eerdere groene
+nachtuitwerking op Over mij](beelden/keuze-nacht-vroeg.webp) laat zien
+welke versie aanleiding gaf tot mijn feedback._
+
+### Over mij: van vaardighedenlijst naar kaart en veldnotitie
+
+Ik wilde dat ‘Ik ben Milan’ vertelde waarom ik graag met computers werk en
+wil begrijpen waarom iets vastloopt. Voor de vaardigheden probeerde ik een
+[statisch kolommenoverzicht](beelden/over-mij-voor.png) en een
+[verticaal pad](beelden/over-mij-tijdlijn.png). Daarna vroeg ik om een
+interactieve boskaart én een volledig overzicht eronder. Toen ik beide
+versies van dezelfde informatie zag, liet ik het overzicht weer weghalen.
+Ik vroeg ook om de grote kaartknoppen als kleine wegwijzers in het landschap
+te verwerken. Eén veldnotitie naast de kaart geeft de gekozen groep een
+duidelijke plek. Voor andere groepen is daardoor wel een klik nodig.
+
+| Voor: grote kaarten en een dubbel vaardighedenoverzicht                                                                                            | Na: wegwijzers en één veldnotitie                                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [![Kaart met grote knoppen en de lijst Alle vaardigheden eronder](beelden/keuze-vaardigheden-dubbel.webp)](beelden/keuze-vaardigheden-dubbel.webp) | [![Kaart met zes dierwegwijzers en één veldnotitie ernaast](beelden/keuze-vaardigheden-wegwijzers.webp)](beelden/keuze-vaardigheden-wegwijzers.webp) |
+
+**Ik liet de notitie ontstaan alsof iemand ze schrijft.** Toen ik een dier
+selecteerde, verscheen aanvankelijk gewoon de bijbehorende informatie. In
+_Persoonlijkere tekst voor About Me_ vroeg ik om eerst de categorie en daarna
+de vaardigheden te laten verschijnen. Een tekst die ineens opduikt, infadet
+of als een typemachine letter voor letter verschijnt, paste voor mij minder
+goed bij papier. Daarom vroeg ik om geleidelijk zichtbare inkt, een penpunt
+die de tekst volgt en een schets van het dier die los van het schrijven
+inkleurt. Het papier blijft op zijn plek. Bij verminderde beweging is de
+informatie meteen zichtbaar.
+
+| Tijdens de animatie: penpunt en egelschets                                                                                                                       | Na de animatie: tekst en ingekleurde egel                                                                                                 |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| [![Halverwege de titel Frameworks en web, met pen en getekende egelcontour](beelden/keuze-veldnotitie-schrijven.webp)](beelden/keuze-veldnotitie-schrijven.webp) | [![Dezelfde notitie volledig leesbaar, met ingekleurde egel](beelden/keuze-veldnotitie-klaar.webp)](beelden/keuze-veldnotitie-klaar.webp) |
+
+_Twee nieuwe opnames van dezelfde selectie; er is geen opname gevonden
+die de eerder afgewezen schrijfstijl duidelijk toont._
+
+**Mijn interesses kregen één reisdagboek.** Eerst stonden wandelen, rugby,
+Guild Wars 2 en mijn kookaburra als losse blokken op de bosachtergrond.
+Ik vroeg om één open dagboek met een middenvouw en kleine lijnillustraties.
+Bij de kookaburra vroeg ik eerst om het plakband te vervangen door een
+duimspijker en daarna om die speld een rond handvat en een zichtbare metalen
+punt te geven. Ik vond dat beter passen bij een illustratie die ik als
+herinnering aan mijn totemnaam in het dagboek bewaar.
+
+| Voor: vier losse interesseblokken                                                                                                  | Na: één open reisdagboek met de vastgeprikte kookaburra                                                                                                  |
+| ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [![Vier interesseblokken op een donkergroene achtergrond](beelden/keuze-interesses-voor.webp)](beelden/keuze-interesses-voor.webp) | [![Dezelfde vier interesses op twee pagina’s van één reisdagboek](beelden/keuze-interesses-reisdagboek.webp)](beelden/keuze-interesses-reisdagboek.webp) |
+
+### Projecten: mijn eigen bijdrage kreeg voorrang
+
+De eerste uitwerking van de belangrijkste projecten bestond uit
+rechthoekige kaarten met grote lege afbeeldingsvakken. Ik vroeg om het
+bospad door te trekken naar Projecten: houten wegwijzers voor de namen en
+veldnotities voor de uitleg, mijn bijdrage en de technologie. Er staat
+alleen een beeld op de route wanneer er een projectbeeld beschikbaar is.
+Ik wilde de preview wel behouden wanneer iemand een dossier opent: ik
+vroeg opnieuw om één grote afbeelding met miniaturen voor extra foto’s.
+Zo blijft de route bruikbaar om snel te vergelijken en kan wie verder wil
+kijken het beeld vergroten. De voor-en-na-opnames van het dossier staan in
+het [volgende onderdeel](#4-wat-liep-mis-en-hoe-loste-ik-dat-op).
+
+| Voor: projectkaarten met grote lege beeldvakken                                                                                                                    | Na: wegwijzers, veldnotities en echte projectbeelden                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [![Feest op Tafel en RugbyPulse in rechthoekige kaarten met placeholders](beelden/keuze-projecthalte-leeg-beeld.webp)](beelden/keuze-projecthalte-leeg-beeld.webp) | [![Dezelfde projecten als haltes langs een pad, met screenshots](beelden/richting-huidig-projectroute.png)](beelden/richting-huidig-projectroute.png) |
+
+GitHub kreeg een eigen plek ná de hoofdroute. De aanvullende repositories
+stonden eerst op losse kaartjes en een groep heette ‘Favorieten van de
+community’. Ik vroeg om het label te laten zeggen waarop de selectie echt
+berust: sterren. De kaartjes liet ik als kleine papieren notities op één
+infobord vastprikken. Ik vroeg ook om de kookaburra met zijn poot op de
+bovenrand te zetten, vrij van de titel. Daardoor hoort het bord zichtbaar
+bij het bos en houdt het mijn belangrijkste werk vooraan.
+
+| Voor: losse repositorykaartjes                                                                                                                                        | Na: één houten infobord met vastgeprikte notities                                                                                                           |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [![Losse GitHub-kaartjes onder Nieuwe ontdekkingen en Favorieten van de community](beelden/keuze-github-losse-kaarten.webp)](beelden/keuze-github-losse-kaarten.webp) | [![Houten bord Meer op GitHub met twee groepen en een kookaburra op de rand](beelden/keuze-github-houten-bord.webp)](beelden/keuze-github-houten-bord.webp) |
+
+### Contact: vier opties op een compacter bord
+
+Op de [vroege contactpagina](beelden/contact-voor.png) stonden vooral
+LinkedIn en GitHub. Ik koos voor de uitnodiging ‘Even kennismaken?’ en
+vroeg om een houten infobord met een konijn ernaast, als afsluiting in
+dezelfde wereld. Ik leverde mijn e-mailadres aan en vroeg mijn bestaande
+cv over te nemen. Toen de vier kaartjes onder elkaar te veel hoogte innamen,
+vroeg ik om een compacter bord. E-mail en cv bleven volbreed; LinkedIn en
+GitHub kregen samen de onderste rij. Zo staan de twee meest directe opties
+bovenaan en blijven alle vier de keuzes in één oogopslag zichtbaar.
+
+| Voor: vier kaartjes onder elkaar                                                                                                                  | Na: twee profielkaarten delen de onderste rij                                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [![Hoog contactbord met e-mail, cv, LinkedIn en GitHub onder elkaar](beelden/keuze-contact-hoog-bord.webp)](beelden/keuze-contact-hoog-bord.webp) | [![Compacter bord met LinkedIn en GitHub naast elkaar en een konijn op de grond](beelden/keuze-contact-compact-bord.webp)](beelden/keuze-contact-compact-bord.webp) |
 
 ## 4. Wat liep mis en hoe loste ik dat op?
 
@@ -175,40 +361,6 @@ Het beeld toont dat ze in de projectinterface staan; het bevestigt hun
 herkomst niet. Ik moet bij de projectgroep nagaan of het echte gegevens
 zijn en anders een beeld zonder onbevestigde cijfers kiezen.
 
-## Controle vóór indiening
-
-De controle hieronder geldt voor de lokale productiebuild. Alle 18 Vitest-tests,
-de productiebuild, ESLint en Prettier slaagden. De browsermetingen zijn
-technische controles, geen gebruikerstest.
-
-| Criterium                                                 | Vaststelling en controle                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Nog te doen                                                                                                                                                                                                    |
-| --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Richting en inhoud (10 pt)                                | Vier directe bestemmingen, zeven projectbijdragen en een duidelijk contactpunt. De herkomst van de openbare projectcaptures en Giro-grafieken staat nu in [het inhoudsplan](../.agents/content.md). De e-maillink bevat het opgegeven adres, de profielkaarten verwijzen naar de bestaande profielen en de lokale cv-link levert een PDF (HTTP 200).                                                                                                                                                                                                                                                                                                                        | Bevestig de actualiteit van het cv, de credits en publicatierechten, en de cijfers en reviewscore op de cover van Feest op Tafel. Lever aanvullende beelden aan voor RugbyPulse, KVV Rauw en de hackathondemo. |
-| Visuele kwaliteit en design system (15 pt)                | De bestaande bosroute, houten borden, papieren notities en typografie blijven behouden. `src/styles.css` deelt nu een spacingschaal, paginarand, klikzone en focusdikte. Papier- en actiekleuren op projectnotities zijn aangescherpt na contrastmetingen.                                                                                                                                                                                                                                                                                                                                                                                                                  | Houd bij nieuwe componenten de gedeelde tokens aan.                                                                                                                                                            |
-| Interactie en toestanden (15 pt, samen met bruikbaarheid) | In Edge: themawissel met behoud na herladen, dossier openen/sluiten met focusherstel, galerij met pijltjestoets en vergrootstand, en selectie op de vaardighedenkaart. Met gewone beweging: zes dierhaltes, Home-dossier, bankje, kompas en wielscroll op 320 en 1440 px, plus gesimuleerde touch op 320 px. De stilstaande versie is apart geopend. GitHub gaf live HTTP 200 voor beide bronnen en toonde resultaten; leeg, gedeeltelijke uitval en volledige fout zijn gecontroleerd met gesimuleerde responsen.                                                                                                                                                          | Test de wandeling op een fysiek touchpad en een echte telefoon. Herhaal de belangrijkste taken op de gepubliceerde versie.                                                                                     |
-| Responsive en toegankelijkheid                            | In Edge op 320, 768 en 1440 CSS-pixels waren de vier routes in beide thema’s bruikbaar zonder documentbrede horizontale overflow. Navigatie, dossierknoppen en andere zichtbare HTML-links en -knoppen op de hoofdpagina’s maten minstens 44 × 44 CSS-pixels; de SVG-haltes kregen aanvullende niet-meeschalende klikzones. Chromium draaide ook op **echte browserzoom van 200%**: vier routes, beide thema’s. Automatische contrastcontrole en pixelsteekproeven op achtergronden gaven na de verbeteringen geen resterende teksttreffers onder 4,5:1 binnen de gemeten paginaweergaven. De zes actieve Home-ballonnen maten minimaal 7,25:1 overdag en 5,76:1 ’s nachts. | De contraststeekproeven zijn geen volledige audit van alle SVG-tekst, focusranden en overgangsframes. Controleer die op de uiteindelijke publicatie en bij echte bediening.                                    |
-| Rendering                                                 | **Opgelost voor kerninhoud.** De vier bestanden in `dist` bevatten HTML in `#root` met onder meer paginatitels, Home-tekst, vaardigheden, zeven vaste projecten en contactlinks. Bekeken in de productie-HTML en met JavaScript uit. Met JavaScript neemt React dezelfde inhoud over; bovenstaande interacties zijn in de productiebuild uitgevoerd.                                                                                                                                                                                                                                                                                                                        | Aanvullende GitHub-resultaten en interactieve onderdelen blijven afhankelijk van JavaScript. Publiceer de volledige `dist`-map.                                                                                |
-| Keuzes en proces (10 pt)                                  | Ik vergelijk drie portfolioversies aan de hand van hun startscherm: het eerste lesconcept, mijn bestaande site en mijn uitgewerkte boswandeling. De varianten van de vaardighedenkaart documenteren afzonderlijk hoe ik die sectie heb bijgestuurd.                                                                                                                                                                                                                                                                                                                                                                                                                         | Bevestig bij de docent of deze vergelijking volstaat als de opdracht drie afzonderlijk uitgewerkte AI-concepten vereist. Voer de gebruikerstest hieronder uit.                                                 |
-| Indiening                                                 | Het [oorspronkelijke portfolio](https://milanmartens.github.io/milan-eportfolio/) en het [huidige portfolio](https://milanmartens.github.io/milan-eportfolio/new/) zijn gepubliceerd vanuit [MilanMartens/milan-eportfolio](https://github.com/MilanMartens/milan-eportfolio) en waren bereikbaar bij de controle.                                                                                                                                                                                                                                                                                                                                                          | Controleer of de docent de huidige versie en de repository kan openen.                                                                                                                                         |
-| Mobiele performance                                       | De lokale Lighthouse-score steeg van 87 naar 99 met dezelfde instellingen. De zes haltes, de projectselectie, het dossier, het bankje en het kompas werkten in Edge met muiswielinput en gesimuleerde touch- en touchpadbewegingen.                                                                                                                                                                                                                                                                                                                                                                                                                                         | Meet Lighthouse opnieuw op de uiteindelijke URL. Probeer op een fysiek touchpad en een echte telefoon langzaam scrollen, snelle omkeringen en het in- en uitschuiven van de browserbalk.                       |
-
-Aanvullend gecontroleerd: de vier routes en de cv-PDF werken onder een
-lokale submap. De GitHub-laadmelding was zichtbaar terwijl de test de respons
-tegenhield. Hover verandert de vaardighedenknoppen, dossierknoppen en
-contactkaarten in beide thema’s. De galerij verbergt de navigatie bij één
-bruikbaar beeld; daarvoor is geen uitgeschakelde knop nodig.
-Het openbare GitHub-profiel gaf HTTP 200. LinkedIn weigerde de automatische
-controle (HTTP 999); open die profiellink nog zelf vanuit de gepubliceerde site.
-De mailto-bestemming is gecontroleerd zonder een bericht te versturen.
-
-### Gebruikerstest — nog uit te voeren
-
-Laat één of twee mensen op Home beginnen en geef ze deze taak: _‘Zoek een
-project en vertel wat ik eraan heb gedaan. Vind daarna mijn cv.’_ Geef geen
-aanwijzingen. Noteer de gekozen route, waar iemand twijfelt en of die het cv
-zelf vindt. Vraag eventueel daarna waar ze een specifieke vaardigheid zouden
-zoeken. Er zijn geen testresultaten of gebruikersreacties teruggevonden.
-
 ## Gebruikte AI
 
 - **OpenCode — OpenAI GPT-6.1 Terra:** eerste bouwsessie _Persoonlijk
@@ -218,6 +370,3 @@ zoeken. Er zijn geen testresultaten of gebruikersreacties teruggevonden.
   vaardighedenkaart, nachtthema, dossiers, contactpagina en controles. Ook
   gebruikt om dit verslag en de inhoudsdocumentatie samen te stellen en de
   lokale build te controleren.
-- **Anime.js** was een genoemde inspiratiebron voor scrollanimatie; de
-  huidige wandeling gebruikt GSAP. Andere AI-tools, modellen of makers van
-  specifieke beelden zijn niet bevestigd in het beschikbare materiaal.
